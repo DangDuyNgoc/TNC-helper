@@ -1,0 +1,2901 @@
+{
+  "capturedAt": "2026-12-28T14:21:40.102Z",
+  "mainPage": {
+    "isModal": false,
+    "url": "https://tnc.erp100.vn/ords/r/tnc/qu%E1%BA%A3n-l%C3%BD-ch%C6%B0%C6%A1ng-tr%C3%ACnh-khuy%E1%BA%BFn-m%C3%A3i/ctkm-v2-nhap?p15020310201_prom_id=1026&p15020310201_men_id=0&clear=15020310201&session=REDACTED",
+    "title": "Nhập chương trình khuyến mãi",
+    "appId": "10000191502",
+    "pageId": "15020310201",
+    "apexVersion": null,
+    "summary": {
+      "itemsCount": 125,
+      "interactiveGridsCount": 3,
+      "regionsCount": 13,
+      "buttonsCount": 40,
+      "fileInputsCount": 1
+    },
+    "items": [
+      {
+        "id": "pRequest",
+        "name": "p_request",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "pReloadOnSubmit",
+        "name": "p_reload_on_submit",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "S"
+      },
+      {
+        "id": "pContext",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "quản-lý-chương-trình-khuyến-mãi/ctkm-v2-nhap/15679635564668"
+      },
+      {
+        "id": "P0_MEN_ID",
+        "name": "P0_MEN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1009038"
+      },
+      {
+        "id": "P0_DECIMAL",
+        "name": "P0_DECIMAL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "."
+      },
+      {
+        "id": "P0_CHANGED_LANGUAGE",
+        "name": "P0_CHANGED_LANGUAGE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "vi"
+      },
+      {
+        "id": "P0_LOCALE",
+        "name": "P0_LOCALE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P0_JASPER",
+        "name": "P0_JASPER",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "https://tnc.erp100.vn/jri/report?"
+      },
+      {
+        "id": "P0_JASPER_DB",
+        "name": "P0_JASPER_DB",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "APEX_TNC"
+      },
+      {
+        "id": "P0_ANO_ID",
+        "name": "P0_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_DELETED_ANO_ID",
+        "name": "P0_DELETED_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_CHECKED_ANO_ID",
+        "name": "P0_CHECKED_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ALL_ANO",
+        "name": "P0_ALL_ANO",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_FOR_VEN_EMP",
+        "name": "P0_FOR_VEN_EMP",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ANO_CLICK",
+        "name": "P0_ANO_CLICK",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ANO_LINK",
+        "name": "P0_ANO_LINK",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_JES_ID",
+        "name": "P15020310201_JES_ID",
+        "label": "Nghiệp vụ",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "GS_POPUP_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "9115",
+        "displayValue": "Chương trình khuyến mãi (KM V2)"
+      },
+      {
+        "id": "P15020310201_PROM_NUMBER",
+        "name": "P15020310201_PROM_NUMBER",
+        "label": "Mã CTKM",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "CTKM000109"
+      },
+      {
+        "id": "P15020310201_PROM_NAME",
+        "name": "P15020310201_PROM_NAME",
+        "label": "Tên CTKM",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "KM mua 16 thùng hopf chai tặng 2 thùng hopf lon - Hoa Bia"
+      },
+      {
+        "id": "P15020310201_PROM_TYPE_HIDDENVALUE",
+        "name": "P15020310201_PROM_TYPE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "K"
+      },
+      {
+        "id": "P15020310201_PROM_TYPE",
+        "name": null,
+        "label": "Loại KM",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": true,
+        "readOnly": true,
+        "visible": true,
+        "value": "K",
+        "displayValue": "Tặng Sản Phẩm"
+      },
+      {
+        "id": "P15020310201_APPROVAL_STATUS",
+        "name": "P15020310201_APPROVAL_STATUS",
+        "label": "Trạng thái",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "Y",
+        "displayValue": "Đã duyệt",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "A",
+            "text": "Chờ bổ sung chứng từ"
+          },
+          {
+            "value": "C",
+            "text": "Hủy"
+          },
+          {
+            "value": "N",
+            "text": "Đang lập"
+          },
+          {
+            "value": "R",
+            "text": "Trả lại"
+          },
+          {
+            "value": "W",
+            "text": "Chờ duyệt"
+          },
+          {
+            "value": "Y",
+            "text": "Đã duyệt"
+          }
+        ]
+      },
+      {
+        "id": "P15020310201_PROM_GROUP_HIDDENVALUE",
+        "name": "P15020310201_PROM_GROUP",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "CTUD_THANG"
+      },
+      {
+        "id": "P15020310201_PROM_GROUP",
+        "name": null,
+        "label": "Nhóm CTKM",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": true,
+        "readOnly": true,
+        "visible": true,
+        "value": "CTUD_THANG",
+        "displayValue": "CTUD tháng"
+      },
+      {
+        "id": "P15020310201_PRO_DATE_FROM_input",
+        "name": "P15020310201_PRO_DATE_FROM",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "26-12-2026"
+      },
+      {
+        "id": "P15020310201_PRO_DATE_TO_input",
+        "name": "P15020310201_PRO_DATE_TO",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "31-12-2026"
+      },
+      {
+        "id": "P15020310201_HOUR_FROM_HIDDENVALUE",
+        "name": "P15020310201_HOUR_FROM",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "00:00"
+      },
+      {
+        "id": "P15020310201_HOUR_FROM",
+        "name": null,
+        "label": "Từ giờ",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": true,
+        "readOnly": true,
+        "visible": true,
+        "value": "00:00"
+      },
+      {
+        "id": "P15020310201_HOUR_TO_HIDDENVALUE",
+        "name": "P15020310201_HOUR_TO",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "24:00"
+      },
+      {
+        "id": "P15020310201_HOUR_TO",
+        "name": null,
+        "label": "Đến giờ",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": true,
+        "readOnly": true,
+        "visible": true,
+        "value": "24:00"
+      },
+      {
+        "id": "P15020310201_OUN_ID",
+        "name": "P15020310201_OUN_ID",
+        "label": "Đơn vị",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "GS_POPUP_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "1924",
+        "displayValue": "DIS_BEVERAGE-DINK Việt Nam"
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_0",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 2",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_1",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 3",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_2",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 4",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_3",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 5",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_4",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 6",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_5",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Thứ 7",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_WEEKDAYS_6",
+        "name": "P15020310201_WEEKDAYS",
+        "label": "Chủ nhật",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_APPLY_MODE",
+        "name": "P15020310201_APPLY_MODE",
+        "label": "Cách áp",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "M",
+        "displayValue": "Nhân viên chọn",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "A",
+            "text": "Tự động"
+          },
+          {
+            "value": "M",
+            "text": "Nhân viên chọn"
+          }
+        ]
+      },
+      {
+        "id": "P15020310201_STACK_MODE",
+        "name": "P15020310201_STACK_MODE",
+        "label": "Cộng dồn / loại trừ",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "S",
+        "displayValue": "Cộng dồn",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "S",
+            "text": "Cộng dồn"
+          },
+          {
+            "value": "X",
+            "text": "Loại trừ"
+          }
+        ]
+      },
+      {
+        "id": "P15020310201_PROM_BASED_TYPE",
+        "name": "P15020310201_PROM_BASED_TYPE",
+        "label": "Tính theo",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "T",
+        "displayValue": "Theo Đơn Hàng",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "C",
+            "text": "Tính Cuối Kỳ"
+          },
+          {
+            "value": "E",
+            "text": "Tính thưởng nhân viên"
+          },
+          {
+            "value": "R",
+            "text": "Theo doanh số"
+          },
+          {
+            "value": "T",
+            "text": "Theo Đơn Hàng"
+          }
+        ]
+      },
+      {
+        "id": "P15020310201_PRIORITY",
+        "name": "P15020310201_PRIORITY",
+        "label": "Ưu tiên (nhỏ trước)",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "NUMBER",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": "10"
+      },
+      {
+        "id": "P15020310201_BUDGET_AMOUNT",
+        "name": "P15020310201_BUDGET_AMOUNT",
+        "label": "Ngân sách",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_USED_AMOUNT",
+        "name": "P15020310201_USED_AMOUNT",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_DESCRIPTION",
+        "name": "P15020310201_DESCRIPTION",
+        "label": "Mô tả",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_PROM_CLASS",
+        "name": "P15020310201_PROM_CLASS",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "V"
+      },
+      {
+        "id": "P15020310201_CO_ID",
+        "name": "P15020310201_CO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "1123"
+      },
+      {
+        "id": "P15020310201_ST_LABEL",
+        "name": "P15020310201_ST_LABEL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "Đang chạy"
+      },
+      {
+        "id": "P15020310201_CREATED_BY",
+        "name": "P15020310201_CREATED_BY",
+        "label": "Người tạo",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "ductv.tn"
+      },
+      {
+        "id": "P15020310201_CREATE_DATE_input",
+        "name": "P15020310201_CREATE_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "26-12-2026 16:49:51"
+      },
+      {
+        "id": "P15020310201_MODIFIED_BY",
+        "name": "P15020310201_MODIFIED_BY",
+        "label": "Người sửa",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "ductv.tn"
+      },
+      {
+        "id": "P15020310201_MODIFY_DATE_input",
+        "name": "P15020310201_MODIFY_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "26-12-2026 16:51:45"
+      },
+      {
+        "id": "P15020310201_PROM_ID",
+        "name": "P15020310201_PROM_ID",
+        "label": "Mã hệ thống",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "NUMBER",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "1026"
+      },
+      {
+        "id": "Ig_Pde_ig_toolbar_search_field",
+        "name": null,
+        "label": "Tìm kiếm: Tất cả các cột văn bản",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Báo cáo đã lưu",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "",
+        "options": []
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "on"
+      },
+      {
+        "id": "C6117259700290652773_RO",
+        "name": null,
+        "label": "Điều kiện",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Nhóm SKU"
+      },
+      {
+        "id": "C6117259700290652774_RO",
+        "name": null,
+        "label": "Đo theo",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Số lượng"
+      },
+      {
+        "id": "C6117259700290652776_RO",
+        "name": null,
+        "label": "ĐVT ngưỡng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Thùng"
+      },
+      {
+        "id": "C6117259700290652778_RO",
+        "name": null,
+        "label": "Kết quả",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Tặng hàng"
+      },
+      {
+        "id": "C6117259700290652780_RO",
+        "name": null,
+        "label": "ĐVT quà",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Thùng"
+      },
+      {
+        "id": "C6117259700290652781_RO",
+        "name": null,
+        "label": "Quà cố định",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "4100320103408 - Dinkelacker Hopfenwunder - 5% 500ml (Can) Lon (Lon)"
+      },
+      {
+        "id": "C6117259700290652786_RO",
+        "name": null,
+        "label": "Cách tặng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Quà cố định"
+      },
+      {
+        "id": "C6117259700290652787_RO",
+        "name": null,
+        "label": "Giới hạn giá trị quà",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652772_RO",
+        "name": null,
+        "label": "Bậc",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "1"
+      },
+      {
+        "id": "C6117259700290653745_RO",
+        "name": null,
+        "label": "",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Mỗi 16 Thùng Dinkelacker hopfenwunder 24*330ml → tặng 2 Thùng Dinkelacker Hopfenwunder - 5% 500ml (Can) Lon"
+      },
+      {
+        "id": "C6117259700290652790_RO",
+        "name": null,
+        "label": "Diễn giải",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "-"
+      },
+      {
+        "id": "C6117259700290652772",
+        "name": "6117259700290652772",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "NUMBER",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290653745",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652773",
+        "name": "6117259700290652773",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "CATEGORY",
+            "text": "Danh mục hàng"
+          },
+          {
+            "value": "GROUP",
+            "text": "Nhóm SKU"
+          },
+          {
+            "value": "ITEM",
+            "text": "1 SKU"
+          },
+          {
+            "value": "ORDER",
+            "text": "Cả đơn"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652774",
+        "name": "6117259700290652774",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "AMOUNT",
+            "text": "Tiền"
+          },
+          {
+            "value": "QTY",
+            "text": "Số lượng"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652775",
+        "name": "6117259700290652775",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652776",
+        "name": "6117259700290652776",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652777",
+        "name": "6117259700290652777",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652785_HIDDENVALUE",
+        "name": "6117259700290652785",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "C6117259700290652785",
+        "name": null,
+        "label": "Bội số",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N",
+        "displayValue": "<span class='u-checkbox' role='img' aria-label='Chưa chọn'></span><span aria-hidden='true' class='u-vh'>Chưa chọn</span>"
+      },
+      {
+        "id": "C6117259700290652778",
+        "name": "6117259700290652778",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "AMT",
+            "text": "Giảm tiền"
+          },
+          {
+            "value": "GIFT",
+            "text": "Tặng hàng"
+          },
+          {
+            "value": "PCT",
+            "text": "Giảm %"
+          },
+          {
+            "value": "POINT",
+            "text": "Tích điểm"
+          },
+          {
+            "value": "PRICE",
+            "text": "Giá ưu đãi"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652782",
+        "name": "6117259700290652782",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652783",
+        "name": "6117259700290652783",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652784",
+        "name": "6117259700290652784",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652779",
+        "name": "6117259700290652779",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652780",
+        "name": "6117259700290652780",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652781",
+        "name": "C6117259700290652781",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "GS_POPUP_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652786",
+        "name": "6117259700290652786",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "C",
+            "text": "Chọn trong nhóm quà"
+          },
+          {
+            "value": "F",
+            "text": "Quà cố định"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652787",
+        "name": "6117259700290652787",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "MIN_GROUP",
+            "text": "Quà không vượt giá SKU rẻ nhất nhóm điều kiện"
+          },
+          {
+            "value": "NONE",
+            "text": "Không giới hạn giá trị quà"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652788",
+        "name": "6117259700290652788",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652789",
+        "name": "6117259700290652789",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652790",
+        "name": "6117259700290652790",
+        "label": "",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "Ig_Pit_ig_toolbar_search_field",
+        "name": null,
+        "label": "Tìm kiếm: Tất cả các cột văn bản",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Báo cáo đã lưu",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "",
+        "options": []
+      },
+      {
+        "id": "C6117259700290652828",
+        "name": "6117259700290652828",
+        "label": "Vai trò",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "C",
+            "text": "SKU điều kiện"
+          },
+          {
+            "value": "G",
+            "text": "SKU quà"
+          },
+          {
+            "value": "X",
+            "text": "SKU loại trừ"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652829",
+        "name": "C6117259700290652829",
+        "label": "SKU",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "GS_POPUP_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652830",
+        "name": "C6117259700290652830",
+        "label": "Danh mục",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "GS_POPUP_LOV",
+        "isPopupLov": true,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652831",
+        "name": "6117259700290652831",
+        "label": "ĐVT",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652832",
+        "name": "6117259700290652832",
+        "label": "SL tối thiểu riêng",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652833",
+        "name": "6117259700290652833",
+        "label": "SL tối đa",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652834",
+        "name": "6117259700290652834",
+        "label": "Ưu tiên",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "NUMBER",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "Ig_Pob_ig_toolbar_search_field",
+        "name": null,
+        "label": "Tìm kiếm: Tất cả các cột văn bản",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Báo cáo đã lưu",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "",
+        "options": []
+      },
+      {
+        "id": "C6117259700290652860_RO",
+        "name": null,
+        "label": "Loại đối tượng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Khách hàng"
+      },
+      {
+        "id": "C6117259700290652861_RO",
+        "name": null,
+        "label": "Đối tượng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "CDBE01999521 - Hộ Kinh Doanh Hoa Bia Hops"
+      },
+      {
+        "id": "C6117259700290652862_RO",
+        "name": null,
+        "label": "Mã đối tượng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "CDBE01999521"
+      },
+      {
+        "id": "C6117259700290652863_RO",
+        "name": null,
+        "label": "Áp / loại trừ",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "Áp"
+      },
+      {
+        "id": "C6117259700290652866_RO",
+        "name": null,
+        "label": "Ghi chú",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": false,
+        "value": "-"
+      },
+      {
+        "id": "C6117259700290652860",
+        "name": "6117259700290652860",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "BRANCH",
+            "text": "Đơn vị / NPP"
+          },
+          {
+            "value": "LOCATION",
+            "text": "Khu vực (vùng / tỉnh)"
+          },
+          {
+            "value": "CHANNEL",
+            "text": "Kênh bán (DMS / POS)"
+          },
+          {
+            "value": "CUSTOMER_TYPE",
+            "text": "Loại KH (ON / OFF)"
+          },
+          {
+            "value": "CUSTOMER_GROUP",
+            "text": "Nhóm KH"
+          },
+          {
+            "value": "CUSTOMER",
+            "text": "Khách hàng"
+          },
+          {
+            "value": "EMPLOYEE",
+            "text": "Nhân viên"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652861_HIDDENVALUE",
+        "name": "6117259700290652861",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652861",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652862",
+        "name": "6117259700290652862",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652863",
+        "name": "6117259700290652863",
+        "label": "",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "Y",
+            "text": "Áp"
+          },
+          {
+            "value": "N",
+            "text": "Loại trừ"
+          }
+        ]
+      },
+      {
+        "id": "C6117259700290652864",
+        "name": "6117259700290652864",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652865",
+        "name": "6117259700290652865",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C6117259700290652866",
+        "name": "6117259700290652866",
+        "label": "",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P15020310201_MEN_ID",
+        "name": "P15020310201_MEN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "0"
+      },
+      {
+        "id": "P15020310201_V_APPROVAL",
+        "name": "P15020310201_V_APPROVAL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P15020310201_V_PDE_ID",
+        "name": "P15020310201_V_PDE_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1666"
+      },
+      {
+        "id": "pPageFormRegionChecksums",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "[]"
+      },
+      {
+        "id": "pPageItemsRowVersion",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "pPageItemsProtected",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "UDBfTUVOX0lEOlAwX0RFQ0lNQUw/gAh4FC21NNBxlijkBer49uyWjkYio-yhYdIyxsJ9w8rprDir1Mtm_H9gRJZyYRQoVMXCxen6o3gCwSB6tEu3Fg"
+      },
+      {
+        "id": "P15020310201_V_STOP_REASON",
+        "name": "P15020310201_V_STOP_REASON",
+        "label": "Lý do tạm dừng",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": "TEXTAREA",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "apexCBMDummySelection",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": null,
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "x"
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Chọn trợ lý",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "claude",
+        "options": [
+          {
+            "value": "claude",
+            "text": "Hỏi nhanh"
+          },
+          {
+            "value": "claude1",
+            "text": "Soạn thảo"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "on"
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Hỏi, hoặc gõ tên trang cần mở…",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "file",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      }
+    ],
+    "fileInputs": [
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "accept": "image/*,application/pdf,.xml,text/xml,.csv,.txt,.tsv,.docx",
+        "multiple": true,
+        "visible": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "Fr_Prom",
+        "title": "Thông tin chung",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "R6117259700290652766",
+        "title": "Thông tin lịch sử",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Rpt_Prom_His",
+        "title": "Nhật ký trạng thái",
+        "type": "ClassicReport",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Ig_Pde",
+        "title": "Bậc điều kiện → kết quả",
+        "type": "InteractiveGrid",
+        "interactiveGrid": {
+          "editable": false,
+          "rowCount": 1,
+          "columns": [
+            {
+              "name": "APEX$ROW_ACTION",
+              "heading": "APEX$ROW_ACTION",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PDE_ID",
+              "heading": "PDE_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PROM_ID",
+              "heading": "PROM_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PDE_LINE",
+              "heading": "Bậc",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "V_SENTENCE",
+              "heading": "Diễn giải bậc",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "COND_BASIS",
+              "heading": "Điều kiện",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "COND_MEASURE",
+              "heading": "Đo theo",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MIN_QUANTITY",
+              "heading": "Ngưỡng SL",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MIN_VOLUME_UOM",
+              "heading": "ĐVT ngưỡng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MIN_AMOUNT",
+              "heading": "Ngưỡng tiền",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MULTIPLE_FLAG",
+              "heading": "Bội số",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "RESULT_TYPE",
+              "heading": "Kết quả",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "RATE",
+              "heading": "Giảm %",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "DISCOUNT_AMOUNT",
+              "heading": "Giảm tiền / suất",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MAX_AMOUNT",
+              "heading": "Trần giảm (đ)",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PROM_VOLUME",
+              "heading": "SL quà",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PROM_VOLUME_UOM",
+              "heading": "ĐVT quà",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "IIT_ID_PROM_BY",
+              "heading": "Quà cố định",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "GIFT_MODE",
+              "heading": "Cách tặng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "GIFT_VALUE_RULE",
+              "heading": "Giới hạn giá trị quà",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "GIFT_LIMIT",
+              "heading": "Trần quà bậc",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "GIFT_USED",
+              "heading": "Quà đã dùng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "DESCRIPTION",
+              "heading": "Diễn giải",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATED_BY",
+              "heading": "CREATED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATE_DATE",
+              "heading": "CREATE_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFIED_BY",
+              "heading": "MODIFIED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFY_DATE",
+              "heading": "MODIFY_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "Ig_Pde_ig",
+        "title": "Thiết lập lưới",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Ig_Pit",
+        "title": "Sản phẩm của bậc 1: Mỗi 16 Thùng Dinkelacker hopfenwunder 24*330ml → tặng 2 Thùng Dinkelacker Hopfenwunder - 5% 500ml (Can) Lon",
+        "type": "InteractiveGrid",
+        "interactiveGrid": {
+          "editable": false,
+          "rowCount": 1,
+          "columns": [
+            {
+              "name": "APEX$ROW_ACTION",
+              "heading": "APEX$ROW_ACTION",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PIT_ID",
+              "heading": "PIT_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PDE_ID",
+              "heading": "PDE_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "TYPE",
+              "heading": "Vai trò",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "IIT_ID",
+              "heading": "SKU",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ICA_ID",
+              "heading": "Danh mục",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "UOM_CODE",
+              "heading": "ĐVT",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "APPLY_QUANTITY",
+              "heading": "SL tối thiểu riêng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MAX_QUANTITY",
+              "heading": "SL tối đa",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PRIORITY",
+              "heading": "Ưu tiên",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATED_BY",
+              "heading": "CREATED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATE_DATE",
+              "heading": "CREATE_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFIED_BY",
+              "heading": "MODIFIED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFY_DATE",
+              "heading": "MODIFY_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "Ig_Pit_ig",
+        "title": "Thiết lập lưới",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Ig_Pob",
+        "title": "Đối tượng áp dụng – Áp cho: khách hàng: Hộ Kinh Doanh Hoa Bia Hops (1 khách hàng DMS)",
+        "type": "InteractiveGrid",
+        "interactiveGrid": {
+          "editable": false,
+          "rowCount": 1,
+          "columns": [
+            {
+              "name": "APEX$ROW_ACTION",
+              "heading": "APEX$ROW_ACTION",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PROB_ID",
+              "heading": "PROB_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "PROM_ID",
+              "heading": "PROM_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATED_BY",
+              "heading": "CREATED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "CREATE_DATE",
+              "heading": "CREATE_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFIED_BY",
+              "heading": "MODIFIED_BY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFY_DATE",
+              "heading": "MODIFY_DATE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "OBJECT_TYPE",
+              "heading": "Loại đối tượng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "OBJECT_ID",
+              "heading": "Đối tượng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "OBJECT_CODE",
+              "heading": "Mã đối tượng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "INCLUDE_FLAG",
+              "heading": "Áp / loại trừ",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "QUOTA_QTY",
+              "heading": "Trần SL quà",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "USED_QTY",
+              "heading": "Quà đã dùng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "DESCRIPTION",
+              "heading": "Ghi chú",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "Ig_Pob_ig",
+        "title": "Thiết lập lưới",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Rg_Trace_Sum",
+        "title": "Đối soát áp KM",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Rpt_Trace",
+        "title": "Đối soát áp KM",
+        "type": "ClassicReport",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Rc_Func",
+        "title": "RC",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Rc_Flow",
+        "title": "Tiến trình",
+        "type": "DynamicContent",
+        "interactiveGrid": null
+      }
+    ],
+    "tabs": [
+      {
+        "id": null,
+        "text": "Show All",
+        "active": true
+      },
+      {
+        "id": null,
+        "text": "Thông tin chung",
+        "active": false
+      },
+      {
+        "id": null,
+        "text": "Bậc & sản phẩm",
+        "active": false
+      },
+      {
+        "id": null,
+        "text": "Đối tượng áp dụng (không dòng nào = mọi KH)",
+        "active": false
+      },
+      {
+        "id": null,
+        "text": "Đối soát áp KM",
+        "active": false
+      }
+    ],
+    "buttons": [
+      {
+        "id": "t_Button_navControl",
+        "text": "Main Navigation",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--headerTree",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chụp màn hình, ghi chú (Shift+F9)",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Dashboard",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Truy cập nhanh",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Trao đổi",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thông báo",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Bảng tin nội bộ",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "L12378336870286399082",
+        "text": "ductv.tn",
+        "classes": "t-Button t-Button--icon t-Button t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Back",
+        "text": "Trở về",
+        "classes": "t-Button t-Button--noLabel  t-Button--icon ",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "CTKM000109",
+        "classes": "gs-page-docno",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_More",
+        "text": "Thao tác khác",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconRight",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Action",
+        "text": "Hành động",
+        "classes": "t-Button t-Button--noLabel  t-Button--icon ",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_New_Prom",
+        "text": "Thêm mới",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Danh sách (↓ hoặc Alt+↓)",
+        "classes": "a-Button a-Button--popupLOV gs-plov-btn",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": "P15020310201_PROM_TYPE_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": "P15020310201_PROM_GROUP_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chọn ngày",
+        "classes": "a-Button a-Button--calendar apex_disabled",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chọn ngày",
+        "classes": "a-Button a-Button--calendar apex_disabled",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "P15020310201_HOUR_FROM_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": "P15020310201_HOUR_TO_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Danh sách (↓ hoặc Alt+↓)",
+        "classes": "a-Button a-Button--popupLOV gs-plov-btn",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thông tin lịch sử",
+        "classes": "t-Region-titleButton",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Tìm kiếm",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": "search"
+      },
+      {
+        "id": "Ig_Pde_ig_toolbar_actions_button",
+        "text": "Hành động",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác với vùng chọn",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions js-selectionMenu",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác dòng",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Danh sách (↓ hoặc Alt+↓)",
+        "classes": "gs-plov-btn",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Tìm kiếm",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": "search"
+      },
+      {
+        "id": "Ig_Pit_ig_toolbar_actions_button",
+        "text": "Hành động",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác với vùng chọn",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions js-selectionMenu",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác dòng",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Danh sách (↓ hoặc Alt+↓)",
+        "classes": "gs-plov-btn",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Danh sách (↓ hoặc Alt+↓)",
+        "classes": "gs-plov-btn",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Tìm kiếm",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": "search"
+      },
+      {
+        "id": "Ig_Pob_ig_toolbar_actions_button",
+        "text": "Hành động",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác với vùng chọn",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions js-selectionMenu",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác dòng",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "C6117259700290652861_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "t_Button_rightControlButton",
+        "text": "Expand / Collapse Side Column",
+        "classes": "t-Body-actionsToggle",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "AI×",
+        "classes": "gai-fab",
+        "disabled": false,
+        "dataAction": null
+      }
+    ]
+  },
+  "openModals": []
+}
