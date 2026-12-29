@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNC ERP Helper</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-dot" id="statusDot"></span>
+        <div>
+          <h1>TNC ERP Helper</h1>
+          <p class="subtitle" id="pageStatus">Đang kiểm tra kết nối...</p>
+        </div>
+      </div>
+      <button class="btn-icon" id="btnRefreshStatus" title="Cập nhật trạng thái trang">↻</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="khuyen-mai">Khuyến mãi</button>
+    <button class="tab" data-tab="inspector">Soi trang</button>
+    <button class="tab" data-tab="roadmap">Khác</button>
+  </nav>
+
+  <main class="content">
+    <!-- TAB 1: KHUYẾN MÃI -->
+    <section class="tab-panel active" id="panel-khuyen-mai">
+      <!-- KHỐI 1: DÁN JSON TỪ CLAUDE / GEMINI PRO -->
+      <div class="card card-highlight">
+        <div class="card-title-row">
+          <h2>🤖 1. Dán JSON từ Claude / Gemini Pro</h2>
+          <button class="btn btn-outline btn-xs" id="btnClearAi">Xóa</button>
+        </div>
+        <p class="muted">
+          Gửi yêu cầu tạo KM vào <strong>Claude Project / Gemini Gem</strong> (đã gắn bộ <code>ai-kit</code>), copy kết quả JSON rồi dán vào đây.
+        </p>
+
+        <textarea
+          id="aiJsonInput"
+          class="json-textarea"
+          rows="5"
+          placeholder='Dán nguyên đoạn ```json ... ``` từ Claude / Gemini Pro vào đây...'
+        ></textarea>
+
+        <button class="btn btn-secondary btn-full" id="btnParseAiJson" style="margin-top: 6px;">
+          ✨ Đọc & Kiểm tra JSON
+        </button>
+
+        <div class="captured-box hidden" id="aiPreviewBox" style="margin-top: 10px;">
+          <div class="captured-header">
+            <strong id="aiPreviewTitle">Xem trước CTKM</strong>
+            <span class="mini-badges" id="aiPreviewBadges"></span>
+          </div>
+
+          <div class="preview-details" id="aiPreviewDetails"></div>
+
+          <div class="save-preset-row" style="border-top:none;padding-top:0;">
+            <input type="text" id="aiPromNumberInput" placeholder="Mã CTKM (tự sinh CTKM+4 số)" />
+            <button class="btn btn-outline btn-xs" id="btnRollAiCode" title="Tạo mã random mới">🎲</button>
+          </div>
+
+          <div class="checkbox-row">
+            <label>
+              <input type="checkbox" id="chkAutoLov" checked />
+              Tự động tra & chọn mã trên Popup LOV
+            </label>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn-primary btn-full" id="btnAiAutoAll">
+              🚀 Tự động tạo trọn bộ CTKM (1 click)
+            </button>
+          </div>
+
+          <details style="font-size:11.5px;color:#64748b;">
+            <summary style="cursor:pointer;font-weight:600;margin-bottom:6px;">
+              Chạy từng bước riêng (khi cần)
+            </summary>
+            <div class="action-stack">
+              <button class="btn btn-outline btn-sm btn-full" id="btnAiFillHeader">
+                1️⃣ Bước 1: Điền Header
+              </button>
+              <button class="btn btn-outline btn-sm btn-full" id="btnAiFillDetails">
+                2️⃣ Bước 2: Điền Bậc + Đối tượng
+              </button>
+              <button class="btn btn-outline btn-sm btn-full" id="btnAiFillPit">
+                3️⃣ Bước 3: Điền Sản phẩm của bậc (Ig_Pit)
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <div class="manual-lov-box hidden" id="manualLovBox"></div>
+        <p class="hint" id="aiMessage"></p>
+      </div>
+
+      <!-- KHỐI 2: NHÂN BẢN NHANH (CLONE) -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2>📋 2. Nhân bản nhanh (Clone)</h2>
+          <button class="btn btn-secondary btn-sm" id="btnCaptureCtkm">Chép KM đang mở</button>
+        </div>
+        <p class="muted">
+          Mở 1 CTKM có sẵn -> bấm <strong>Chép KM đang mở</strong> -> sang trang <strong>Thêm mới</strong> để dán lại.
+        </p>
+
+        <div class="captured-box hidden" id="capturedBox">
+          <div class="captured-header">
+            <strong id="capturedSummaryTitle">Chưa chép</strong>
+            <span class="mini-badges" id="capturedBadges"></span>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Mã CTKM mới</span>
+              <input type="text" id="inputPromNumber" placeholder="VD: CTKM000200" />
+            </label>
+            <label class="field">
+              <span>Tên CTKM mới</span>
+              <input type="text" id="inputPromName" placeholder="Nhập tên CTKM mới..." />
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Từ ngày (DD-MM-YYYY)</span>
+                <input type="text" id="inputDateFrom" placeholder="28-12-2026" />
+              </label>
+              <label class="field">
+                <span>Đến ngày (DD-MM-YYYY)</span>
+                <input type="text" id="inputDateTo" placeholder="28-02-2027" />
+              </label>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label><input type="checkbox" id="chkFillHeader" checked /> Thông tin chung</label>
+            <label><input type="checkbox" id="chkFillPde" checked /> Bậc ĐK</label>
+            <label><input type="checkbox" id="chkFillPob" checked /> Đối tượng</label>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn-primary btn-full" id="btnFillStep1">
+              ⚡ Bước 1: Điền Header + Bậc + Đối tượng
+            </button>
+            <button class="btn btn-secondary btn-full" id="btnFillPit">
+              📦 Bước 2: Điền Sản phẩm của bậc (Ig_Pit)
+            </button>
+          </div>
+
+          <div class="save-preset-row">
+            <input type="text" id="inputPresetName" placeholder="Đặt tên để lưu thành Mẫu..." />
+            <button class="btn btn-outline btn-sm" id="btnSavePreset">💾 Lưu Mẫu</button>
+          </div>
+        </div>
+
+        <p class="hint" id="kmMessage"></p>
+      </div>
+
+      <!-- KHỐI 3: MẪU CÓ SẴN (PRESETS) -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2>⭐ 3. Mẫu có sẵn (Presets)</h2>
+          <div class="mini-actions">
+            <button class="btn btn-outline btn-xs" id="btnExportPresets" title="Xuất file mẫu để mang sang PC công ty">Xuất</button>
+            <button class="btn btn-outline btn-xs" id="btnImportPresets" title="Nhập file mẫu từ máy khác">Nhập</button>
+            <input type="file" id="fileImportPresets" accept=".json" class="hidden" />
+          </div>
+        </div>
+        <div class="preset-list" id="presetList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INSPECTOR -->
+    <section class="tab-panel" id="panel-inspector">
+      <div class="card">
+        <h2>Quét cấu trúc trang Oracle APEX</h2>
+        <p class="muted">
+          Mở đúng màn hình cần tự động hóa (hoặc mở sẵn Popup/Modal nhập liệu trên ERP), sau đó bấm nút bên dưới để lấy toàn bộ mã ô nhập liệu, bảng (Interactive Grid) và nút bấm.
+        </p>
+        <button class="btn btn-primary btn-full" id="btnInspect">
+          🔍 Quét trang ERP hiện tại
+        </button>
+        <p class="hint" id="inspectMessage"></p>
+      </div>
+
+      <div class="card hidden" id="inspectResultCard">
+        <div class="result-header">
+          <div>
+            <h3 id="resultTitle">Kết quả quét</h3>
+            <p class="muted" id="resultMeta"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-secondary btn-sm" id="btnCopyJson">Copy JSON</button>
+            <button class="btn btn-primary btn-sm" id="btnDownloadJson">Tải JSON</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="section-block">
+          <h4>Ô nhập liệu phát hiện được</h4>
+          <div class="list-box" id="itemsList"></div>
+        </div>
+
+        <div class="section-block" id="gridsBlock">
+          <h4>Bảng / Interactive Grid</h4>
+          <div class="list-box" id="gridsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROADMAP -->
+    <section class="tab-panel" id="panel-roadmap">
+      <div class="card">
+        <h2>Lộ trình 5 nghiệp vụ</h2>
+        <ul class="roadmap-list">
+          <li><span class="pill pill-done">Sẵn sàng</span> Tạo Khuyến mãi (AI JSON + Clone + Mẫu)</li>
+          <li><span class="pill">Kế tiếp</span> Tạo Vật tư hàng hóa</li>
+          <li><span class="pill">Kế tiếp</span> Tạo Chứng từ (kèm up file)</li>
+          <li><span class="pill">Kế tiếp</span> Tạo Bảng giá (up Excel)</li>
+          <li><span class="pill">Kế tiếp</span> Điều chỉnh giá bán</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

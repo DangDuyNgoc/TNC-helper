@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TNC ERP Helper",
+  "version": "0.1.0",
+  "description": "Công cụ hỗ trợ thao tác hằng ngày trên tnc.erp100.vn (Oracle APEX)",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://tnc.erp100.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Mở TNC ERP Helper"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://tnc.erp100.vn/*"],
+      "js": ["content/apex-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://tnc.erp100.vn/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

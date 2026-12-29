@@ -1,0 +1,7 @@
+# Bỏ qua file dữ liệu nội bộ & file quét debug tạm
+*.xlsx
+apex-page-*.json
+CTKMmau.json
+ai-kit/*.csv
+.DS_Store
+Thumbs.db
