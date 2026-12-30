@@ -88,6 +88,24 @@ const btnExportPresets = document.getElementById("btnExportPresets");
 const btnImportPresets = document.getElementById("btnImportPresets");
 const fileImportPresets = document.getElementById("fileImportPresets");
 
+// DOM refs - Chứng từ
+const ctJsonInput = document.getElementById("ctJsonInput");
+const btnClearCt = document.getElementById("btnClearCt");
+const btnParseCtJson = document.getElementById("btnParseCtJson");
+const ctPreviewBox = document.getElementById("ctPreviewBox");
+const ctPreviewTitle = document.getElementById("ctPreviewTitle");
+const ctPreviewBadges = document.getElementById("ctPreviewBadges");
+const ctPreviewDetails = document.getElementById("ctPreviewDetails");
+const btnCtAutoAll = document.getElementById("btnCtAutoAll");
+const ctMessage = document.getElementById("ctMessage");
+const ctDropzone = document.getElementById("ctDropzone");
+const ctFileInput = document.getElementById("ctFileInput");
+const ctFileList = document.getElementById("ctFileList");
+const btnClearCtFiles = document.getElementById("btnClearCtFiles");
+const btnUploadCtFiles = document.getElementById("btnUploadCtFiles");
+const btnScanDstCsv = document.getElementById("btnScanDstCsv");
+const ctUploadMessage = document.getElementById("ctUploadMessage");
+
 // DOM refs - Inspector
 const btnInspect = document.getElementById("btnInspect");
 const inspectMessage = document.getElementById("inspectMessage");
@@ -102,6 +120,8 @@ const btnCopyJson = document.getElementById("btnCopyJson");
 const btnDownloadJson = document.getElementById("btnDownloadJson");
 
 let parsedAiData = null;
+let parsedCtData = null;
+let selectedCtFiles = [];
 let activeCtkmData = null;
 let userPresets = [];
 let lastInspectData = null;
@@ -806,6 +826,548 @@ fileImportPresets.addEventListener("change", async (e) => {
     showKmMessage(`Lỗi nhập file mẫu: ${err.message}`, "error");
   } finally {
     fileImportPresets.value = "";
+  }
+});
+
+// ===================== CHỨNG TỪ (AUTO BRANCH + CR_DST + AUTO FILE) =====================
+
+function showCtMessage(text, type = "") {
+  ctMessage.className = `hint ${type}`.trim();
+  ctMessage.textContent = text;
+}
+
+function showCtUploadMessage(text, type = "") {
+  ctUploadMessage.className = `hint ${type}`.trim();
+  ctUploadMessage.textContent = text;
+}
+
+function normalizeVouchers(rawObj) {
+  if (Array.isArray(rawObj?.vouchers)) return rawObj.vouchers;
+  if (rawObj?.header || rawObj?.lines) {
+    return [
+      {
+        branchLabel: rawObj.branchLabel || "Nhóm quyền hiện tại",
+        branchName: rawObj.branchName || "",
+        header: rawObj.header || {},
+        lines: Array.isArray(rawObj.lines) ? rawObj.lines : [],
+      },
+    ];
+  }
+  return [];
+}
+
+function renderCtPreview(rawObj) {
+  // Tự nhận diện Chứng từ phải trả (Thuận Nhĩ - Page 12010110202) hay Phiếu hạch toán nhà hàng (Page 12080110203)
+  if (rawObj?.type === "PAYABLE" || Array.isArray(rawObj?.payables)) {
+    const payables = Array.isArray(rawObj.payables) ? rawObj.payables : [rawObj];
+    if (payables.length === 0) throw new Error("JSON không có chứng từ phải trả nào.");
+    parsedCtData = { mode: "PAYABLE", payables, warnings: rawObj.warnings || [] };
+    ctPreviewBox.classList.remove("hidden");
+
+    const grandTotal = payables.reduce(
+      (sum, p) => sum + (p.lines || []).reduce((s, l) => s + (Number(l.amount) || 0), 0),
+      0
+    );
+
+    ctPreviewTitle.textContent = `Chứng từ phải trả Thuận Nhĩ (${payables.length} phiếu)`;
+    ctPreviewBadges.innerHTML = `
+      <span class="mini-badge">Thuận Nhĩ (12010110202)</span>
+      <span class="mini-badge">Tổng: ${grandTotal.toLocaleString("vi-VN")}</span>
+    `;
+
+    ctPreviewDetails.innerHTML = payables
+      .map((p, idx) => {
+        const lines = p.lines || [];
+        const subTotal = lines.reduce((s, l) => s + (Number(l.amount) || 0), 0);
+        return `
+          <div class="preview-row">
+            <div class="preview-row-top">
+              <strong>Phiếu ${idx + 1}: ${escapeHtml(p.header?.vendorName || "(Chưa rõ đối tượng)")}</strong>
+              <code>${subTotal.toLocaleString("vi-VN")}</code>
+            </div>
+            <div class="item-meta">${escapeHtml(p.header?.description || "")}</div>
+            ${lines
+              .map(
+                (l) =>
+                  `<div class="item-meta">• [${escapeHtml(l.tkNo || "?")} / ${escapeHtml(l.mptNo || "00000.1110")}] ${escapeHtml(l.branchLabel || l.description || "")}: <strong>${(Number(l.amount) || 0).toLocaleString("vi-VN")}</strong></div>`
+              )
+              .join("")}
+            <button class="btn btn-secondary btn-xs" data-run-payable="${idx}" style="margin-top:6px;">
+              ▶ Chạy riêng phiếu ${idx + 1}
+            </button>
+          </div>
+        `;
+      })
+      .join("");
+
+    ctPreviewDetails.querySelectorAll("[data-run-payable]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.runPayable);
+        runPayablesPipeline([parsedCtData.payables[idx]]);
+      });
+    });
+
+    btnCtAutoAll.textContent = `🚀 Tự động tạo ${payables.length} Chứng từ phải trả (Thuận Nhĩ + Up ảnh)`;
+    return;
+  }
+
+  const vouchers = normalizeVouchers(rawObj);
+  if (vouchers.length === 0) {
+    throw new Error("JSON không có phiếu (vouchers / payables) nào hợp lệ.");
+  }
+  parsedCtData = { mode: "VOUCHER", vouchers, warnings: rawObj.warnings || [] };
+  ctPreviewBox.classList.remove("hidden");
+
+  const grandTotal = vouchers.reduce(
+    (sum, v) => sum + (v.lines || []).reduce((s, l) => s + (Number(l.amount) || 0), 0),
+    0
+  );
+
+  ctPreviewTitle.textContent = `Có ${vouchers.length} phiếu cần tạo`;
+  ctPreviewBadges.innerHTML = `
+    <span class="mini-badge">Số phiếu: ${vouchers.length}</span>
+    <span class="mini-badge">Tổng tiền: ${grandTotal.toLocaleString("vi-VN")}</span>
+  `;
+
+  ctPreviewDetails.innerHTML = vouchers
+    .map((v, idx) => {
+      const lines = v.lines || [];
+      const subTotal = lines.reduce((s, l) => s + (Number(l.amount) || 0), 0);
+      return `
+        <div class="preview-row">
+          <div class="preview-row-top">
+            <strong>Phiếu ${idx + 1}: ${escapeHtml(v.branchLabel || v.branchName || "Hiện tại")}</strong>
+            <code>${subTotal.toLocaleString("vi-VN")}</code>
+          </div>
+          <div class="item-meta">${escapeHtml(v.header?.description || "")}</div>
+          ${lines
+            .map(
+              (l) =>
+                `<div class="item-meta">• [${escapeHtml(l.dstSearch || "NV")}] ${escapeHtml(l.description || "")}: <strong>${(Number(l.amount) || 0).toLocaleString("vi-VN")}</strong></div>`
+            )
+            .join("")}
+          <button class="btn btn-secondary btn-xs" data-run-voucher="${idx}" style="margin-top:6px;">
+            ▶ Chạy riêng phiếu ${idx + 1}
+          </button>
+        </div>
+      `;
+    })
+    .join("");
+
+  ctPreviewDetails.querySelectorAll("[data-run-voucher]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.runVoucher);
+      runVouchersPipeline([parsedCtData.vouchers[idx]]);
+    });
+  });
+
+  btnCtAutoAll.textContent =
+    vouchers.length > 1
+      ? `🚀 Tự động tạo cả ${vouchers.length} phiếu (tự đổi chi nhánh + up ảnh)`
+      : "🚀 Tự động tạo phiếu (Lưu + Nghiệp vụ + Up ảnh)";
+}
+
+async function encodeSelectedCtFiles() {
+  const encoded = [];
+  for (const f of selectedCtFiles) {
+    encoded.push({
+      name: f.name,
+      type: f.type || "application/octet-stream",
+      base64: await fileToBase64(f),
+    });
+  }
+  return encoded;
+}
+
+async function sendToActiveErpTabWithRetry(action, payload = {}, maxAttempts = 10, delayMs = 650) {
+  let lastErr = null;
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      return await sendToActiveErpTab(action, payload);
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err.message || "");
+      const isTransient =
+        msg.includes("F5") ||
+        msg.includes("Receiving end does not exist") ||
+        msg.includes("Quá thời gian") ||
+        msg.includes("message port closed");
+      if (!isTransient || i === maxAttempts - 1) {
+        throw err;
+      }
+      await waitMs(delayMs);
+    }
+  }
+  throw lastErr;
+}
+
+async function ensureBranchAndOpenVoucherPage(targetBranchName, label) {
+  let st = await sendToActiveErpTabWithRetry("PING_STATUS");
+  const curBranch = (st.currentBranchText || "").toLowerCase();
+  const isAlreadyOnPicker = st.pageId === "100105102";
+  const needSwitch =
+    targetBranchName && (isAlreadyOnPicker || !curBranch.includes(targetBranchName.toLowerCase()));
+
+  if (needSwitch) {
+    if (!isAlreadyOnPicker) {
+      showCtMessage(`⏳ [${label}] Đang quay ra Chọn nhóm quyền để chuyển sang "${targetBranchName}"...`);
+      await sendToActiveErpTabWithRetry("NAVIGATE_TO_ROLE_PICKER");
+      await waitMs(900);
+      const onPicker = await waitForStatusCondition(
+        (s) => s && (s.pageId === "100105102" || s.url?.includes("nh%C3%B3m-quy%E1%BB%81n")),
+        18000,
+        700
+      );
+      if (!onPicker) throw new Error("Hết thời gian chờ mở trang Chọn nhóm quyền (Page 100105102).");
+      await waitMs(800);
+    }
+
+    showCtMessage(`⏳ [${label}] Đang chọn nhóm quyền "${targetBranchName}"...`);
+    await sendToActiveErpTabWithRetry("SELECT_ROLE_GROUP", { branchName: targetBranchName });
+    await waitMs(1000);
+    const switched = await waitForStatusCondition(
+      (s) =>
+        s &&
+        s.pageId !== "100105102" &&
+        (s.currentBranchText || "").toLowerCase().includes(targetBranchName.toLowerCase()),
+      20000,
+      800
+    );
+    if (!switched) {
+      throw new Error(`Chưa chuyển được sang nhóm quyền "${targetBranchName}".`);
+    }
+    await waitMs(800);
+  }
+
+  // Mở trang Lập phiếu hạch toán (mới)
+  showCtMessage(`⏳ [${label}] Đang mở trang Lập phiếu hạch toán mới...`);
+  await sendToActiveErpTabWithRetry("OPEN_LAP_PHIEU_HACH_TOAN");
+  await waitMs(800);
+  const readyNew = await waitForStatusCondition(
+    (s) => s && s.pageId === "12080110203" && !s.currentJheId,
+    20000,
+    700
+  );
+  if (!readyNew) {
+    throw new Error("Không mở được trang Lập phiếu hạch toán mới (Page 12080110203).");
+  }
+  await waitMs(500);
+}
+
+async function runVouchersPipeline(voucherList) {
+  if (!voucherList || voucherList.length === 0) return;
+  btnCtAutoAll.disabled = true;
+
+  try {
+    const encodedFiles = await encodeSelectedCtFiles();
+    const skippedNotes = [];
+
+    for (let i = 0; i < voucherList.length; i++) {
+      const v = voucherList[i];
+      const label = v.branchLabel || v.branchName || `Phiếu ${i + 1}`;
+
+      // 1. Đảm bảo đúng nhóm quyền & đang ở trang Lập phiếu mới
+      await ensureBranchAndOpenVoucherPage(v.branchName || "", label);
+
+      // 2. Điền Header & tự bấm Lưu để mở Danh sách nghiệp vụ (Cr_Dst)
+      showCtMessage(`⏳ [${label}] Đang điền Thông tin chung & bấm Lưu...`);
+      await sendToActiveErpTabWithRetry("FILL_CHUNG_TU_HEADER_SAVE", {
+        header: v.header || {},
+        autoSave: true,
+      });
+
+      const savedSt = await waitForStatusCondition(
+        (s) => s && s.pageId === "12080110203" && Boolean(s.currentJheId),
+        18000,
+        700
+      );
+      if (!savedSt) {
+        throw new Error(`[${label}] Hết thời gian chờ ERP lưu Header (kiểm tra xem có trường bắt buộc nào lỗi không).`);
+      }
+      await waitMs(800);
+
+      // 3. Nhập từng dòng qua Danh sách nghiệp vụ (Cr_Dst -> gõ tiền -> Enter)
+      if (Array.isArray(v.lines) && v.lines.length > 0) {
+        showCtMessage(`⏳ [${label}] Đang nhập ${v.lines.length} dòng từ Danh sách nghiệp vụ...`);
+        const dstRes = await sendToActiveErpTabWithRetry("ADD_CHUNG_TU_DST_LINES", { lines: v.lines });
+        if (dstRes.notFound?.length) {
+          skippedNotes.push(`${label}: thiếu [${dstRes.notFound.map((x) => x.dstSearch).join(", ")}]`);
+        }
+
+        // Lưu lại các dòng vừa thêm
+        await sendToActiveErpTabWithRetry("FILL_CHUNG_TU_HEADER_SAVE", { header: {}, autoSave: true });
+        await waitMs(1800);
+      }
+
+      // 4. Tự bấm mở "File đính kèm" & Up ảnh (nếu người dùng đã chọn file ở mục 1)
+      if (encodedFiles.length > 0) {
+        showCtMessage(`⏳ [${label}] Đang tự mở File đính kèm & nạp ${encodedFiles.length} ảnh...`);
+        await sendToActiveErpTabWithRetry("OPEN_AND_UPLOAD_CHUNG_TU_FILES", { files: encodedFiles });
+        await waitMs(1000);
+      }
+    }
+
+    if (skippedNotes.length > 0) {
+      showCtMessage(`⚠️ Đã chạy xong ${voucherList.length} phiếu, nhưng còn dòng chưa khớp nghiệp vụ: ${skippedNotes.join(" | ")}`, "warning");
+    } else {
+      showCtMessage(
+        `✅ Hoàn tất tạo ${voucherList.length} phiếu chứng từ${encodedFiles.length ? ` + đính kèm ${encodedFiles.length} ảnh` : ""}! Hãy kiểm tra lại trên ERP nhé.`,
+        "success"
+      );
+    }
+    refreshStatus();
+  } catch (err) {
+    showCtMessage(err.message, "error");
+  } finally {
+    btnCtAutoAll.disabled = false;
+  }
+}
+
+btnParseCtJson.addEventListener("click", () => {
+  try {
+    const obj = extractJsonFromText(ctJsonInput.value);
+    renderCtPreview(obj);
+    showCtMessage("Đọc JSON thành công! Kiểm tra danh sách phiếu rồi bấm nút chạy tự động.", "success");
+  } catch (err) {
+    ctPreviewBox.classList.add("hidden");
+    showCtMessage(err.message, "error");
+  }
+});
+
+btnClearCt.addEventListener("click", () => {
+  ctJsonInput.value = "";
+  parsedCtData = null;
+  ctPreviewBox.classList.add("hidden");
+  showCtMessage("");
+});
+
+async function runPayablesPipeline(payableList) {
+  if (!payableList || payableList.length === 0) return;
+  btnCtAutoAll.disabled = true;
+
+  try {
+    const encodedFiles = await encodeSelectedCtFiles();
+    const notes = [];
+
+    for (let i = 0; i < payableList.length; i++) {
+      const p = payableList[i];
+      const targetBranch = p.branchName || "NEW-.CÔNG TY TNHH MTV THUẬN NHĨ | Dữ liệu";
+      const label = p.header?.vendorName || `Phiếu ${i + 1}`;
+
+      // 1. Đảm bảo đang ở nhóm quyền Thuận Nhĩ & mở trang Nhập chứng từ phải trả (12010110202)
+      let st = await sendToActiveErpTabWithRetry("PING_STATUS");
+      const curBranch = (st.currentBranchText || "").toLowerCase();
+      const isAlreadyOnPicker = st.pageId === "100105102";
+      if (isAlreadyOnPicker || !curBranch.includes("thuận nhĩ")) {
+        if (!isAlreadyOnPicker) {
+          showCtMessage(`⏳ [${label}] Đang quay ra Chọn nhóm quyền để sang Thuận Nhĩ...`);
+          await sendToActiveErpTabWithRetry("NAVIGATE_TO_ROLE_PICKER");
+          await waitMs(900);
+          const onPicker = await waitForStatusCondition(
+            (s) => s && (s.pageId === "100105102" || s.url?.includes("nh%C3%B3m-quy%E1%BB%81n")),
+            18000,
+            700
+          );
+          if (!onPicker) throw new Error("Hết thời gian chờ trang Chọn nhóm quyền.");
+          await waitMs(700);
+        }
+        showCtMessage(`⏳ [${label}] Đang chọn nhóm quyền Thuận Nhĩ...`);
+        await sendToActiveErpTabWithRetry("SELECT_ROLE_GROUP", { branchName: targetBranch });
+        await waitMs(1000);
+        const switched = await waitForStatusCondition(
+          (s) => s && s.pageId !== "100105102" && (s.currentBranchText || "").toLowerCase().includes("thuận nhĩ"),
+          20000,
+          800
+        );
+        if (!switched) throw new Error(`Chưa chuyển được sang "${targetBranch}".`);
+        await waitMs(700);
+      }
+
+      showCtMessage(`⏳ [${label}] Đang mở trang Nhập chứng từ phải trả (12010110202)...`);
+      await sendToActiveErpTabWithRetry("OPEN_CHUNG_TU_TRA");
+      await waitMs(800);
+      const readyNew = await waitForStatusCondition(
+        (s) => s && s.pageId === "12010110202" && !s.currentJheId,
+        20000,
+        700
+      );
+      if (!readyNew) throw new Error("Không mở được trang Nhập chứng từ phải trả mới (12010110202).");
+      await waitMs(500);
+
+      // 2. Điền Header + tự chọn Đối tượng (BTN_LOV_VEN)
+      showCtMessage(`⏳ [${label}] Đang điền Header & chọn Đối tượng...`);
+      const hRes = await sendToActiveErpTabWithRetry("FILL_PAYABLE_HEADER", { header: p.header || {} });
+
+      // 3. Điền các dòng chi tiết (Ig_Jli) với TK Nợ & Mã PT Nợ (00000.1110)
+      showCtMessage(`⏳ [${label}] Đang điền ${(p.lines || []).length} dòng chi tiết (TK Nợ + Mã PT Nợ)...`);
+      const lRes = await sendToActiveErpTabWithRetry("FILL_PAYABLE_LINES", {
+        lines: p.lines || [],
+        autoSave: hRes.vendorPicked,
+      });
+
+      if (!hRes.vendorPicked) {
+        notes.push(`${label}: cần chọn tay Đối tượng (${hRes.vendorReason || p.header?.vendorName || ""}) rồi bấm Lưu`);
+        continue;
+      }
+      if (lRes.manualLovNeeded?.length) {
+        notes.push(`${label}: cần kiểm tra ${lRes.manualLovNeeded.map((x) => `${x.grid}:${x.code}`).join(", ")}`);
+        continue;
+      }
+
+      // Chờ ERP lưu xong (có JHE_ID) rồi tự mở File đính kèm & Up ảnh
+      if (encodedFiles.length > 0) {
+        showCtMessage(`⏳ [${label}] Đang chờ ERP lưu xong để tự up ${encodedFiles.length} ảnh...`);
+        const savedSt = await waitForStatusCondition(
+          (s) => s && s.pageId === "12010110202" && Boolean(s.currentJheId),
+          18000,
+          700
+        );
+        if (savedSt) {
+          await waitMs(700);
+          await sendToActiveErpTabWithRetry("OPEN_AND_UPLOAD_CHUNG_TU_FILES", { files: encodedFiles });
+          await waitMs(900);
+        }
+      }
+    }
+
+    if (notes.length > 0) {
+      showCtMessage(`⚠️ Đã điền xong, lưu ý: ${notes.join(" | ")}`, "warning");
+    } else {
+      showCtMessage(
+        `✅ Hoàn tất tạo ${payableList.length} Chứng từ phải trả (Thuận Nhĩ)${encodedFiles.length ? ` + đính kèm ${encodedFiles.length} ảnh` : ""}!`,
+        "success"
+      );
+    }
+    refreshStatus();
+  } catch (err) {
+    showCtMessage(err.message, "error");
+  } finally {
+    btnCtAutoAll.disabled = false;
+  }
+}
+
+btnCtAutoAll.addEventListener("click", () => {
+  if (!parsedCtData) return;
+  if (parsedCtData.mode === "PAYABLE") {
+    runPayablesPipeline(parsedCtData.payables);
+  } else if (parsedCtData.vouchers?.length) {
+    runVouchersPipeline(parsedCtData.vouchers);
+  }
+});
+
+function renderCtFileList() {
+  btnUploadCtFiles.disabled = selectedCtFiles.length === 0;
+  btnUploadCtFiles.textContent =
+    selectedCtFiles.length > 0
+      ? `📎 Tự mở "File đính kèm" & Up ${selectedCtFiles.length} file ngay`
+      : '📎 Tự mở "File đính kèm" & Up ảnh ngay';
+
+  ctFileList.innerHTML = selectedCtFiles
+    .map(
+      (f, idx) => `
+      <div class="file-chip">
+        <span class="file-chip-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)</span>
+        <button class="btn btn-outline btn-xs" data-rm-ct-file="${idx}">✕</button>
+      </div>`
+    )
+    .join("");
+
+  ctFileList.querySelectorAll("[data-rm-ct-file]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedCtFiles.splice(Number(btn.dataset.rmCtFile), 1);
+      renderCtFileList();
+    });
+  });
+}
+
+function addCtFiles(fileList) {
+  Array.from(fileList || []).forEach((f) => selectedCtFiles.push(f));
+  renderCtFileList();
+  showCtUploadMessage("");
+}
+
+ctDropzone.addEventListener("click", () => ctFileInput.click());
+ctFileInput.addEventListener("change", (e) => {
+  addCtFiles(e.target.files);
+  ctFileInput.value = "";
+});
+ctDropzone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  ctDropzone.classList.add("dragover");
+});
+ctDropzone.addEventListener("dragleave", () => ctDropzone.classList.remove("dragover"));
+ctDropzone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  ctDropzone.classList.remove("dragover");
+  addCtFiles(e.dataTransfer?.files);
+});
+
+btnClearCtFiles.addEventListener("click", () => {
+  selectedCtFiles = [];
+  renderCtFileList();
+  showCtUploadMessage("");
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const idx = result.indexOf(",");
+      resolve(idx >= 0 ? result.slice(idx + 1) : result);
+    };
+    reader.onerror = () => reject(new Error(`Không đọc được file ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+}
+
+btnUploadCtFiles.addEventListener("click", async () => {
+  if (selectedCtFiles.length === 0) return;
+  btnUploadCtFiles.disabled = true;
+  showCtUploadMessage("Đang tự mở hộp File đính kèm & nạp ảnh...");
+
+  try {
+    const encoded = await encodeSelectedCtFiles();
+    const res = await sendToActiveErpTab("OPEN_AND_UPLOAD_CHUNG_TU_FILES", { files: encoded });
+    const confirmHint = res.hasConfirmButton
+      ? ` Hãy kiểm tra và bấm '${res.confirmButtonText}' nếu cần.`
+      : " File đã được nạp lên ERP!";
+    showCtUploadMessage(`✅ Đã nạp ${res.uploadedCount}/${res.totalSelected} file ảnh.${confirmHint}`, "success");
+  } catch (err) {
+    showCtUploadMessage(err.message, "error");
+  } finally {
+    btnUploadCtFiles.disabled = selectedCtFiles.length === 0;
+  }
+});
+
+btnScanDstCsv.addEventListener("click", async () => {
+  btnScanDstCsv.disabled = true;
+  showCtUploadMessage("⏳ Đang tự động lật từng trang quét toàn bộ Danh sách nghiệp vụ...");
+  try {
+    const res = await sendToActiveErpTabWithRetry("SCAN_ALL_DST_LIST", {}, 3, 500);
+    if (!res.items || res.items.length === 0) {
+      throw new Error("Không quét được nghiệp vụ nào.");
+    }
+    const csvLines = ["Ten_Nghiep_Vu,Mau_Hien_Thi"];
+    res.items.forEach((it) => {
+      const esc = (s) => `"${String(s || "").replace(/"/g, '""')}"`;
+      csvLines.push(`${esc(it.cleanName)},${esc(it.raw)}`);
+    });
+    const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "danh-muc-nghiep-vu.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    showCtUploadMessage(
+      `✅ Đã tải xong danh-muc-nghiep-vu.csv (${res.total} nghiệp vụ)! Hãy tải file này vào Sổ ghi chú Gemini / Claude Project để AI chọn trúng mọi loại chứng từ.`,
+      "success"
+    );
+  } catch (err) {
+    showCtUploadMessage(err.message, "error");
+  } finally {
+    btnScanDstCsv.disabled = false;
   }
 });
 

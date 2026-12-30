@@ -1,0 +1,2359 @@
+{
+  "capturedAt": "2026-12-29T14:12:47.159Z",
+  "mainPage": {
+    "isModal": false,
+    "url": "https://tnc.erp100.vn/ords/r/tnc/k%E1%BA%BF-to%C3%A1n-t%E1%BB%95ng-h%E1%BB%A3p/l%E1%BA%ADp-phi%E1%BA%BFu-h%E1%BA%A1ch-to%C3%A1n?p12080110203_jhe_id=516393&p12080110203_men_id=1001042&session=REDACTED&cs=38hoCsJaIqEg3MSmzmrmkjHfbanOXRCytWw2i9Ey6kR8fcJXJA7ac1kLsNPTjmI_2mEzQvRxN_gkvHXLJuh6hRw",
+    "title": "Lập phiếu hạch toán",
+    "appId": "10000191208",
+    "pageId": "12080110203",
+    "apexVersion": null,
+    "summary": {
+      "itemsCount": 117,
+      "interactiveGridsCount": 1,
+      "regionsCount": 6,
+      "buttonsCount": 46,
+      "fileInputsCount": 1,
+      "lovOverlaysCount": 0
+    },
+    "lovGlobals": [],
+    "lovOverlays": [],
+    "items": [
+      {
+        "id": "pRequest",
+        "name": "p_request",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "pReloadOnSubmit",
+        "name": "p_reload_on_submit",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "S"
+      },
+      {
+        "id": "pContext",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "kế-toán-tổng-hợp/lập-phiếu-hạch-toán/12893242541618"
+      },
+      {
+        "id": "P0_MEN_ID",
+        "name": "P0_MEN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1001042"
+      },
+      {
+        "id": "P0_DECIMAL",
+        "name": "P0_DECIMAL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "."
+      },
+      {
+        "id": "P0_CHANGED_LANGUAGE",
+        "name": "P0_CHANGED_LANGUAGE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "vi"
+      },
+      {
+        "id": "P0_LOCALE",
+        "name": "P0_LOCALE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P0_JASPER",
+        "name": "P0_JASPER",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "https://tnc.erp100.vn/jri/report?"
+      },
+      {
+        "id": "P0_JASPER_DB",
+        "name": "P0_JASPER_DB",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "APEX_TNC"
+      },
+      {
+        "id": "P0_ANO_ID",
+        "name": "P0_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_DELETED_ANO_ID",
+        "name": "P0_DELETED_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_CHECKED_ANO_ID",
+        "name": "P0_CHECKED_ANO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ALL_ANO",
+        "name": "P0_ALL_ANO",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ANO_CLICK",
+        "name": "P0_ANO_CLICK",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P0_ANO_LINK",
+        "name": "P0_ANO_LINK",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_JES_ID",
+        "name": "P12080110203_JES_ID",
+        "label": "Loại Chứng Từ",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "8965",
+        "displayValue": "Nhập bút toán thủ công",
+        "options": [
+          {
+            "value": "8958",
+            "text": "Bút toán chênh lệch tỉ giá"
+          },
+          {
+            "value": "8964",
+            "text": "Cấn trừ công nợ"
+          },
+          {
+            "value": "8954",
+            "text": "Kết chuyển"
+          },
+          {
+            "value": "8982",
+            "text": "Kết chuyển giá thành"
+          },
+          {
+            "value": "8884",
+            "text": "Kết chuyển tài khoản kế toán"
+          },
+          {
+            "value": "8965",
+            "text": "Nhập bút toán thủ công"
+          },
+          {
+            "value": "9072",
+            "text": "Nhập bút toán thủ công - Nhân sự"
+          },
+          {
+            "value": "8963",
+            "text": "Tăng giảm tài sản"
+          }
+        ]
+      },
+      {
+        "id": "P12080110203_GL_DATE_input",
+        "name": "P12080110203_GL_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "03-12-2026"
+      },
+      {
+        "id": "P12080110203_DOC_DATE_input",
+        "name": "P12080110203_DOC_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "26-11-2026"
+      },
+      {
+        "id": "P12080110203_DOC_NUMBER",
+        "name": "P12080110203_DOC_NUMBER",
+        "label": "Số Chứng Từ HT",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "PHT-2612/0583"
+      },
+      {
+        "id": "P12080110203_APPROVED",
+        "name": "P12080110203_APPROVED",
+        "label": "Trạng Thái",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "N",
+        "displayValue": "Đang lập",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "A",
+            "text": "Chờ bổ sung chứng từ"
+          },
+          {
+            "value": "C",
+            "text": "Hủy, không thực hiện"
+          },
+          {
+            "value": "I",
+            "text": "Đang thực hiện"
+          },
+          {
+            "value": "N",
+            "text": "Đang lập"
+          },
+          {
+            "value": "R",
+            "text": "Trả lại"
+          },
+          {
+            "value": "W",
+            "text": "Chờ duyệt"
+          },
+          {
+            "value": "Y",
+            "text": "Đã duyệt"
+          }
+        ]
+      },
+      {
+        "id": "P12080110203_INVALID_HIDDENVALUE",
+        "name": "P12080110203_INVALID",
+        "label": "Hợp Lý, Hợp Lệ",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "Y"
+      },
+      {
+        "id": "P12080110203_INVALID",
+        "name": null,
+        "label": "Hợp Lý, Hợp Lệ",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "Y",
+        "displayValue": "<span class='u-checkbox is-checked' role='img' aria-label='Đã chọn'></span><span aria-hidden='true' class='u-vh'>Đã chọn</span>"
+      },
+      {
+        "id": "P12080110203_COMPLETE_FLAG_HIDDENVALUE",
+        "name": "P12080110203_COMPLETE_FLAG",
+        "label": "Hoàn Thành",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P12080110203_COMPLETE_FLAG",
+        "name": null,
+        "label": "Hoàn Thành",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "N",
+        "displayValue": "<span class='u-checkbox' role='img' aria-label='Chưa chọn'></span><span aria-hidden='true' class='u-vh'>Chưa chọn</span>"
+      },
+      {
+        "id": "P12080110203_POSTING_STATUS_HIDDENVALUE",
+        "name": "P12080110203_POSTING_STATUS",
+        "label": "Chuyển Sổ",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P12080110203_POSTING_STATUS",
+        "name": null,
+        "label": "Chuyển Sổ",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": true,
+        "readOnly": false,
+        "visible": false,
+        "value": "N",
+        "displayValue": "<span class='u-checkbox' role='img' aria-label='Chưa chọn'></span><span aria-hidden='true' class='u-vh'>Chưa chọn</span>"
+      },
+      {
+        "id": "P12080110203_STANDARD_HIDDENVALUE",
+        "name": "P12080110203_STANDARD",
+        "label": "Chứng Từ Mẫu",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "P12080110203_STANDARD",
+        "name": null,
+        "label": "Chứng Từ Mẫu",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N",
+        "displayValue": "<span class='u-checkbox' role='img' aria-label='Chưa chọn'></span><span aria-hidden='true' class='u-vh'>Chưa chọn</span>"
+      },
+      {
+        "id": "P12080110203_DESCRIPTION",
+        "name": "P12080110203_DESCRIPTION",
+        "label": "Diễn Giải",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "Thanh toán chi phí MC sự kiện sinh nhật 26/11/2026 - Quang Dũng - Vi Thị Hồng Duyên"
+      },
+      {
+        "id": "P12080110203_EXCHANGE_DATE_input",
+        "name": "P12080110203_EXCHANGE_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "29-12-2026"
+      },
+      {
+        "id": "P12080110203_EXCHANGE_RATE",
+        "name": "P12080110203_EXCHANGE_RATE",
+        "label": "Tỷ Giá",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "1"
+      },
+      {
+        "id": "P12080110203_EX_RATE_TYPE_HIDDENVALUE",
+        "name": "P12080110203_EX_RATE_TYPE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "A"
+      },
+      {
+        "id": "P12080110203_EX_RATE_TYPE",
+        "name": null,
+        "label": "Loại Tỷ Giá",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": "A",
+        "displayValue": "Tỷ giá thực tế"
+      },
+      {
+        "id": "P12080110203_CURRENCY_CODE",
+        "name": "P12080110203_CURRENCY_CODE",
+        "label": "Loại Tiền",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "VND",
+        "options": [
+          {
+            "value": "",
+            "text": "-"
+          },
+          {
+            "value": "AUD",
+            "text": "AUD"
+          },
+          {
+            "value": "BAT",
+            "text": "BAT"
+          },
+          {
+            "value": "EUR",
+            "text": "EUR"
+          },
+          {
+            "value": "THB",
+            "text": "THB"
+          },
+          {
+            "value": "USD",
+            "text": "USD"
+          },
+          {
+            "value": "VND",
+            "text": "VND"
+          }
+        ]
+      },
+      {
+        "id": "P12080110203_AMOUNT",
+        "name": "P12080110203_AMOUNT",
+        "label": "Số Tiền",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_ACCOUNTED_AMOUNT",
+        "name": "P12080110203_ACCOUNTED_AMOUNT",
+        "label": "Tiền Hạch Toán",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_JHE_TYPE",
+        "name": "P12080110203_JHE_TYPE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "EXP"
+      },
+      {
+        "id": "P12080110203_POSTED_DATE",
+        "name": "P12080110203_POSTED_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_OUN_ID",
+        "name": "P12080110203_OUN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1916"
+      },
+      {
+        "id": "P12080110203_CO_ID",
+        "name": "P12080110203_CO_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1123"
+      },
+      {
+        "id": "P12080110203_APE_ID",
+        "name": "P12080110203_APE_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_VEN_NAME",
+        "name": "P12080110203_VEN_NAME",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_NOTE_REPLIED",
+        "name": "P12080110203_NOTE_REPLIED",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_APPROVED_MEN",
+        "name": "P12080110203_APPROVED_MEN",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_APPROVED_DATE",
+        "name": "P12080110203_APPROVED_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_DEP_ID_INS",
+        "name": "P12080110203_DEP_ID_INS",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_EMP_ID_INS",
+        "name": "P12080110203_EMP_ID_INS",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_DEP_ID",
+        "name": "P12080110203_DEP_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_ACTUALBUDGET",
+        "name": "P12080110203_ACTUALBUDGET",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "A"
+      },
+      {
+        "id": "P12080110203_INV_TEMPL",
+        "name": "P12080110203_INV_TEMPL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SERIAL",
+        "name": "P12080110203_SERIAL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_VEN_ID",
+        "name": "P12080110203_VEN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_JES_CODE",
+        "name": "P12080110203_JES_CODE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "ACC"
+      },
+      {
+        "id": "P12080110203_CREATED_BY",
+        "name": "P12080110203_CREATED_BY",
+        "label": "Người Tạo",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "ductv.tn"
+      },
+      {
+        "id": "P12080110203_CREATE_DATE_input",
+        "name": "P12080110203_CREATE_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "29-12-2026 21:11:54"
+      },
+      {
+        "id": "P12080110203_MODIFIED_BY",
+        "name": "P12080110203_MODIFIED_BY",
+        "label": "Người Chỉnh Sửa",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "ductv.tn"
+      },
+      {
+        "id": "P12080110203_MODIFY_DATE_input",
+        "name": "P12080110203_MODIFY_DATE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "29-12-2026 21:11:58"
+      },
+      {
+        "id": "P12080110203_JHE_ID",
+        "name": "P12080110203_JHE_ID",
+        "label": "Mã Hệ Thống",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "516393"
+      },
+      {
+        "id": "P12080110203_P_SEARCH_DST",
+        "name": "P12080110203_P_SEARCH_DST",
+        "label": "Tìm",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_P_S_DST_BODAU",
+        "name": "P12080110203_P_S_DST_BODAU",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": "f60",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": "f43",
+        "label": "",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "Ig_Jli_ig_toolbar_search_field",
+        "name": null,
+        "label": "Tìm kiếm: Tất cả các cột văn bản",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Báo cáo đã lưu",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "",
+        "options": []
+      },
+      {
+        "id": "C13511659768903975488",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13142145180061625312",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13511659944985975490",
+        "name": "13511659944985975490",
+        "label": "Diễn Giải",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C13511660445434975495",
+        "name": "13511660445434975495",
+        "label": "Thành Tiền",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C13142145708512625317",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13511848233397217963",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13143324323301827804",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13163062019509155817",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C13143323028771827791",
+        "name": "13143323028771827791",
+        "label": "Loại Hàng",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": "SELECT",
+        "isPopupLov": false,
+        "required": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "value": "",
+        "options": [
+          {
+            "value": "",
+            "text": ""
+          },
+          {
+            "value": "F",
+            "text": "2. Phí mua hàng"
+          },
+          {
+            "value": "I",
+            "text": "1. Hàng"
+          },
+          {
+            "value": "T",
+            "text": "3. Thuế GTGT"
+          }
+        ]
+      },
+      {
+        "id": "C17184926166124799963_HIDDENVALUE",
+        "name": "17184926166124799963",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926166124799963",
+        "name": null,
+        "label": "TK có",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C17184926317370799964_HIDDENVALUE",
+        "name": "17184926317370799964",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926317370799964",
+        "name": null,
+        "label": "MPT có",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C17184926418285799965_HIDDENVALUE",
+        "name": "17184926418285799965",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926418285799965",
+        "name": null,
+        "label": "TK nợ",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C17184926455424799966_HIDDENVALUE",
+        "name": "17184926455424799966",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926455424799966",
+        "name": null,
+        "label": "MPT nợ",
+        "tagName": "input",
+        "inputType": "text",
+        "apexItemType": "POPUP_KEY_LOV",
+        "isPopupLov": true,
+        "required": true,
+        "disabled": false,
+        "readOnly": true,
+        "visible": true,
+        "value": ""
+      },
+      {
+        "id": "C17184926592112799967",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926692501799968",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926745313799969",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184926888159799970",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "C17184927388342799975_HIDDENVALUE",
+        "name": "17184927388342799975",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N"
+      },
+      {
+        "id": "C17184927388342799975",
+        "name": null,
+        "label": "Tài sản?",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": "SINGLE_CHECKBOX",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "N",
+        "displayValue": "<span class='u-checkbox' role='img' aria-label='Chưa chọn'></span><span aria-hidden='true' class='u-vh'>Chưa chọn</span>"
+      },
+      {
+        "id": "P12080110203_MEN_ID",
+        "name": "P12080110203_MEN_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1001042"
+      },
+      {
+        "id": "P12080110203_ERROR",
+        "name": "P12080110203_ERROR",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SUSCESS",
+        "name": "P12080110203_SUSCESS",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_LINK",
+        "name": "P12080110203_LINK",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_ITEM_VALUE",
+        "name": "P12080110203_ITEM_VALUE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SEQ_ID",
+        "name": "P12080110203_SEQ_ID",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_JASPER",
+        "name": "P12080110203_JASPER",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "https://tnc.erp100.vn/jri/report?"
+      },
+      {
+        "id": "P12080110203_JASPER_DB",
+        "name": "P12080110203_JASPER_DB",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "APEX_TNC"
+      },
+      {
+        "id": "P12080110203_SELECTED",
+        "name": "P12080110203_SELECTED",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SET_PROT_HEADER",
+        "name": "P12080110203_SET_PROT_HEADER",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SET_PROT_BUT",
+        "name": "P12080110203_SET_PROT_BUT",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_COUNT",
+        "name": "P12080110203_COUNT",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1"
+      },
+      {
+        "id": "P12080110203_JLI_QUANTITY",
+        "name": "P12080110203_JLI_QUANTITY",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "0"
+      },
+      {
+        "id": "P12080110203_SUM_AMOUNT",
+        "name": "P12080110203_SUM_AMOUNT",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "1"
+      },
+      {
+        "id": "P12080110203_JHE_ID_NEW",
+        "name": "P12080110203_JHE_ID_NEW",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_DECIMAL_AMOUNT",
+        "name": "P12080110203_DECIMAL_AMOUNT",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_DECIMAL_PRICE",
+        "name": "P12080110203_DECIMAL_PRICE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_V_APPROVAL",
+        "name": "P12080110203_V_APPROVAL",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "P12080110203_SHOW_HIDE",
+        "name": "P12080110203_SHOW_HIDE",
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "pPageFormRegionChecksums",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "[]"
+      },
+      {
+        "id": "pPageItemsRowVersion",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "pPageItemsProtected",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "hidden",
+        "apexItemType": "HIDDEN",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "UDBfTUVOX0lEOlAwX0RFQ0lNQUw6UDEyMDgwMTEwMjAzX0NPTVBMRVRFX0ZMQUc6.,UDEyMDgwMTEwMjAzX1BPU1RJTkdfU1RBVFVTOlAxMjA4MDExMDIwM19KSEVfVFlQ.,RTpQMTIwODAxMTAyMDNfUE9TVEVEX0RBVEU6UDEyMDgwMTEwMjAzX09VTl9JRDpQ.,MTIwODAxMTAyMDNfQ09fSUQ6UDEyMDgwMTEwMjAzX05PVEVfUkVQTElFRDpQMTIw.,ODAxMTAyMDNfQVBQUk9WRURfTUVOOlAxMjA4MDExMDIwM19BUFBST1ZFRF9EQVRF.,OlAxMjA4MDExMDIwM19ERVBfSURfSU5T/VZibB9KkruuyEnRwJ-Yy0FHfeiYO6H33iXuDgex-fZQR89B8Xv1XN1mGAI9zmg3bG8cHJ4koqT1uTZR9R6frfg"
+      },
+      {
+        "id": "apexCBMDummySelection",
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": null,
+        "apexItemType": "TEXT",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "x"
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Chọn trợ lý",
+        "tagName": "select",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "claude",
+        "options": [
+          {
+            "value": "claude",
+            "text": "Hỏi nhanh"
+          },
+          {
+            "value": "claude1",
+            "text": "Soạn thảo"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "checkbox",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "on"
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "Hỏi, hoặc gõ tên trang cần mở…",
+        "tagName": "textarea",
+        "inputType": null,
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "tagName": "input",
+        "inputType": "file",
+        "apexItemType": null,
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      },
+      {
+        "id": "unread_tab",
+        "name": "tabs",
+        "label": "Chưa đọc",
+        "tagName": "input",
+        "inputType": "radio",
+        "apexItemType": "RADIO",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": "on"
+      },
+      {
+        "id": "readed_tab",
+        "name": "tabs",
+        "label": "Đã đọc",
+        "tagName": "input",
+        "inputType": "radio",
+        "apexItemType": "RADIO",
+        "isPopupLov": false,
+        "required": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "value": ""
+      }
+    ],
+    "fileInputs": [
+      {
+        "id": null,
+        "name": null,
+        "label": "",
+        "accept": "image/*,application/pdf,.xml,text/xml,.csv,.txt,.tsv,.docx",
+        "multiple": true,
+        "visible": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "Fr_Add",
+        "title": "Thông tin chung",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Sc_History",
+        "title": "Thông Tin lịch sử",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Cr_Dst",
+        "title": "Danh sách nghiệp vụ",
+        "type": "TemplateComponent",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Ig_Jli",
+        "title": "Chi tiết phiếu",
+        "type": "InteractiveGrid",
+        "interactiveGrid": {
+          "editable": true,
+          "rowCount": 0,
+          "columns": [
+            {
+              "name": "APEX$ROW_ACTION",
+              "heading": "APEX$ROW_ACTION",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "JLI_NUMBER",
+              "heading": "STT",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "V_DST_NUMBER",
+              "heading": "Mã Nghiệp Vụ",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "DESCRIPTION",
+              "heading": "Diễn Giải",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "UOM_CODE",
+              "heading": "UOM_CODE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "QUANTITY",
+              "heading": "QUANTITY",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "UNIT_PRICE",
+              "heading": "UNIT_PRICE",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "AMOUNT",
+              "heading": "Thành Tiền",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ACCOUNTED_AMOUNT",
+              "heading": "TT Hạch Toán",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "VEN_NAME",
+              "heading": "VEN_NAME",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "JLI_ID",
+              "heading": "Mã hệ thống",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "VEN_NAME1",
+              "heading": "VEN_NAME1",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "LINE_TYPE",
+              "heading": "Loại Hàng",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "DST_ID",
+              "heading": "DST_ID",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ACO_ID_CR",
+              "heading": "TK có",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ADI_ID_CR",
+              "heading": "MPT có",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ACO_ID_DR",
+              "heading": "TK nợ",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "ADI_ID_DR",
+              "heading": "MPT nợ",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFY_DATE",
+              "heading": "Ngày sửa",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "CREATE_DATE",
+              "heading": "Ngày tạo",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "CREATED_BY",
+              "heading": "Người tạo",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "MODIFIED_BY",
+              "heading": "Người sửa",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": true,
+              "isHidden": false
+            },
+            {
+              "name": "ASSET_FLAG",
+              "heading": "Tài sản?",
+              "type": null,
+              "isRequired": false,
+              "isReadOnly": false,
+              "isHidden": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "Ig_Jli_ig",
+        "title": "Thiết lập lưới",
+        "type": "generic",
+        "interactiveGrid": null
+      },
+      {
+        "id": "Pi_Rc",
+        "title": "right column",
+        "type": "generic",
+        "interactiveGrid": null
+      }
+    ],
+    "tabs": [],
+    "buttons": [
+      {
+        "id": "t_Button_navControl",
+        "text": "Main Navigation",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--headerTree",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chụp màn hình, ghi chú (Shift+F9)",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Dashboard",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Truy cập nhanh",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Trao đổi",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thông báo",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Bảng tin nội bộ",
+        "classes": "t-Button t-Button--icon t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "L12371154748640275076",
+        "text": "ductv.tn",
+        "classes": "t-Button t-Button--icon t-Button t-Button--header t-Button--navBar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Back",
+        "text": "Trở Về Danh Sách",
+        "classes": "t-Button t-Button--noLabel  t-Button--icon t-Button--gapRight",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Delete",
+        "text": "Xóa chứng từ",
+        "classes": "t-Button t-Button--noLabel t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft t-Button--delete",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Action",
+        "text": "Hành động",
+        "classes": "t-Button t-Button--noLabel  t-Button--icon ",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Complete",
+        "text": "Hoàn thành",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft t-Button--hot",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Print",
+        "text": "In",
+        "classes": "t-Button t-Button--noLabel  t-Button--icon ",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Save",
+        "text": "Lưu",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft t-Button--hot",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Add",
+        "text": "Thêm mới",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chọn ngày",
+        "classes": "a-Button a-Button--calendar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chọn ngày",
+        "classes": "a-Button a-Button--calendar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Chọn ngày",
+        "classes": "a-Button a-Button--calendar",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "P12080110203_EX_RATE_TYPE_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thông Tin lịch sử",
+        "classes": "t-Region-titleButton",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "add_dst",
+        "text": "Thêm",
+        "classes": "t-Button t-Button--noLabel t-Button--icon btn_quick_add",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Trước",
+        "classes": "a-TMV-pageButton a-TMV-pageButton--nav a-Button js-pg-prev",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Sau",
+        "classes": "a-TMV-pageButton a-TMV-pageButton--nav a-Button js-pg-next",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Btn_Add_Jli",
+        "text": "Thêm chi tiết",
+        "classes": "t-Button t-Button--icon t-Button--mobileHideLabel t-Button--iconLeft t-Button--hot",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "Ig_Jli_ig_toolbar_actions_button",
+        "text": "Hành động",
+        "classes": "a-Button a-Toolbar-item",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "Thao tác với vùng chọn",
+        "classes": "a-Button a-Button--noLabel a-Button--iconTextButton a-Button--actions js-selectionMenu",
+        "disabled": true,
+        "dataAction": null
+      },
+      {
+        "id": "C17184926166124799963_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "C17184926317370799964_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "C17184926418285799965_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "C17184926455424799966_lov_btn",
+        "text": "",
+        "classes": "a-Button a-Button--popupLOV",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": "t_Button_rightControlButton",
+        "text": "Expand / Collapse Side Column",
+        "classes": "t-Body-actionsToggle is-active",
+        "disabled": false,
+        "dataAction": null
+      },
+      {
+        "id": null,
+        "text": "AI×",
+        "classes": "gai-fab",
+        "disabled": false,
+        "dataAction": null
+      }
+    ]
+  },
+  "openModals": []
+}

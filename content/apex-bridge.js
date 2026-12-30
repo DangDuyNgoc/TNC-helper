@@ -64,7 +64,7 @@
     "DESCRIPTION",
   ];
 
-  // Static column editor IDs trên Page 15020310201
+  // Static column editor IDs trên Page 15020310201 & Page 12080110203
   const COL_EDITOR_IDS = {
     MIN_VOLUME_UOM: "C6117259700290652776",
     PROM_VOLUME_UOM: "C6117259700290652780",
@@ -72,6 +72,11 @@
     IIT_ID: "C6117259700290652829",
     UOM_CODE: "C6117259700290652831",
     OBJECT_ID: "C6117259700290652861",
+    // Page 12080110203 (Lập phiếu hạch toán - Ig_Jli)
+    ACO_ID_CR: "C17184926166124799963",
+    ADI_ID_CR: "C17184926317370799964",
+    ACO_ID_DR: "C17184926418285799965",
+    ADI_ID_DR: "C17184926455424799966",
   };
 
   function sleep(ms) {
@@ -86,7 +91,8 @@
     return cleanText(text)
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d");
   }
 
   function isVisible(el) {
@@ -254,6 +260,10 @@
     IIT_ID_PROM_BY: "Quà cố định",
     IIT_ID: "SKU",
     OBJECT_ID: "Đối tượng",
+    ACO_ID_DR: "TK nợ",
+    ADI_ID_DR: "MPT nợ",
+    ACO_ID_CR: "TK có",
+    ADI_ID_CR: "MPT có",
   };
 
   function findIgCellTd(regionId, recId, colName) {
@@ -1033,6 +1043,997 @@
     return report;
   }
 
+  // ===================== CHỨNG TỪ (PAGE 12080110203 + CR_DST + AUTO FILE + ĐỔI NHÓM QUYỀN) =====================
+
+  function assertChungTuPage() {
+    const pageId = document.getElementById("pFlowStepId")?.value;
+    if (pageId !== "12080110203") {
+      throw new Error(
+        `Trang hiện tại là Page ${pageId || "?"}. Hãy mở trang "Lập phiếu hạch toán" (Page 12080110203).`
+      );
+    }
+  }
+
+  function getSessionIdFromUrl() {
+    const m = window.location.href.match(/[?&]session=(\d+)/i);
+    if (m) return m[1];
+    return document.getElementById("pInstance")?.value || "";
+  }
+
+  function navigateToRolePicker() {
+    const session = getSessionIdFromUrl();
+    if (!session) throw new Error("Không lấy được mã session từ trang ERP hiện tại.");
+    window.location.href = `https://tnc.erp100.vn/ords/r/tnc/erp/ch%E1%BB%8Dn-nh%C3%B3m-quy%E1%BB%81n?session=${session}`;
+    return { navigating: true };
+  }
+
+  function selectRoleGroup(payload) {
+    const targetName = (payload?.branchName || "").trim();
+    if (!targetName) throw new Error("Thiếu tên nhóm quyền cần chọn.");
+
+    const targetNorm = normText(targetName);
+    // Quét tất cả thẻ/card/link có thể click trên trang Chọn nhóm quyền
+    const candidates = Array.from(
+      document.querySelectorAll("a, .t-Card, .a-CardView-item, [onclick], [role='button'], div")
+    ).filter((el) => {
+      if (!isVisible(el)) return false;
+      const t = normText(el.textContent);
+      return t.includes(targetNorm) && t.length < targetNorm.length + 120;
+    });
+
+    // Ưu tiên phần tử con nhỏ nhất (chính xác thẻ card/link nhất)
+    candidates.sort((a, b) => a.textContent.length - b.textContent.length);
+    const hit = candidates[0];
+    if (!hit) {
+      throw new Error(`Không tìm thấy nhóm quyền "${targetName}" trên màn hình Chọn nhóm quyền.`);
+    }
+
+    const clickable = hit.querySelector("a") || hit.closest("a") || hit;
+    clickable.click();
+    return { clicked: true, matchedText: cleanText(hit.textContent).slice(0, 80) };
+  }
+
+  function openLapPhieuHachToan() {
+    const pageId = document.getElementById("pFlowStepId")?.value;
+    if (pageId === "12080110203") {
+      const existingJheId = document.getElementById("P12080110203_JHE_ID")?.value?.trim();
+      if (!existingJheId) return { alreadyReady: true };
+      const addBtn = document.getElementById("Btn_Add");
+      if (addBtn && isVisible(addBtn)) {
+        addBtn.click();
+        return { clickedNew: true };
+      }
+    }
+    const session = getSessionIdFromUrl();
+    if (!session) throw new Error("Không lấy được mã session.");
+    window.location.href = `https://tnc.erp100.vn/ords/r/tnc/k%E1%BA%BF-to%C3%A1n-t%E1%BB%95ng-h%E1%BB%A3p/l%E1%BA%ADp-phi%E1%BA%BFu-h%E1%BA%A1ch-to%C3%A1n?session=${session}`;
+    return { navigating: true };
+  }
+
+  function fillChungTuHeaderAndSave(payload) {
+    assertChungTuPage();
+    const h = payload?.header || {};
+    const headerMap = {
+      P12080110203_JES_ID: h.jesId || "8965",
+      P12080110203_GL_DATE: h.glDate,
+      P12080110203_DOC_DATE: h.docDate,
+      P12080110203_DOC_NUMBER: h.docNumber,
+      P12080110203_DESCRIPTION: h.description,
+      P12080110203_CURRENCY_CODE: h.currencyCode || "VND",
+      P12080110203_EXCHANGE_RATE: h.exchangeRate || "1",
+    };
+
+    let headerFilled = 0;
+    Object.entries(headerMap).forEach(([id, val]) => {
+      if (val !== undefined && val !== null && val !== "") {
+        if (writeApexItem(id, { value: String(val) })) {
+          headerFilled++;
+        }
+      }
+    });
+
+    if (payload?.autoSave !== false) {
+      const saveBtn =
+        document.getElementById("Btn_Save") ||
+        Array.from(document.querySelectorAll("button")).find(
+          (b) => isVisible(b) && cleanText(b.textContent) === "Lưu"
+        );
+      if (!saveBtn) throw new Error("Không tìm thấy nút Lưu (Btn_Save).");
+      saveBtn.click();
+    }
+
+    return { headerFilled, savedClicked: payload?.autoSave !== false };
+  }
+
+  function getIgRowCount(regionId) {
+    try {
+      const region = window.apex?.region?.(regionId);
+      const model = region?.widget?.()?.interactiveGrid?.("getViews", "grid")?.model;
+      return model ? model.getTotalRecords() : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function findDstCardForInput(inp, crDst) {
+    let el = inp.parentElement;
+    let best = null;
+    while (el && el !== crDst) {
+      if (el.querySelectorAll('input[name^="f"]').length > 1) break;
+      const txt = cleanText(el.textContent).replace(/\bThêm\b/gi, "").trim();
+      if (txt.length >= 3) {
+        best = el;
+        if (/\d+\s*[-–]\s*\S/.test(txt)) return el;
+      }
+      // Dự phòng nếu tiêu đề nằm ở phần tử anh em (previousElementSibling) ngay trên ô input
+      const prev = el.previousElementSibling;
+      if (prev && /\d+\s*[-–]\s*\S/.test(cleanText(prev.textContent))) {
+        return prev;
+      }
+      el = el.parentElement;
+    }
+    return best;
+  }
+
+  function extractDstCleanName(rawText) {
+    // Nếu thẻ có dòng phụ như "Bộ phận Nhà hàng DINK Beer Pub 39 - CP ban nhạc", trích từ phần "39 - ..."
+    const m = rawText.match(/\d+\s*[-–]\s*(.+)$/);
+    if (m) return m[1].trim();
+    return rawText.replace(/^\d+\s*[-–]\s*/, "").trim();
+  }
+
+  async function addChungTuDstLines(payload) {
+    assertChungTuPage();
+    const lines = Array.isArray(payload?.lines) ? payload.lines : [];
+    const jheId = document.getElementById("P12080110203_JHE_ID")?.value?.trim();
+    if (!jheId) {
+      throw new Error("Phiếu chưa được lưu (chưa có JHE_ID) nên chưa mở Danh sách nghiệp vụ.");
+    }
+
+    const searchInput = document.getElementById("P12080110203_P_SEARCH_DST");
+    const crDst = document.getElementById("Cr_Dst");
+    if (!crDst) {
+      throw new Error("Không tìm thấy vùng 'Danh sách nghiệp vụ' (#Cr_Dst).");
+    }
+
+    const report = { added: 0, notFound: [] };
+
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      const keyword = String(ln.dstSearch || "").trim();
+      const amount = ln.amount !== undefined && ln.amount !== null ? String(ln.amount) : "";
+      if (!amount) continue;
+
+      const findMatchingF41 = () => {
+        const f41Inputs = Array.from(crDst.querySelectorAll('input[name^="f"]')).filter(isVisible);
+        if (f41Inputs.length === 0) return null;
+        if (f41Inputs.length === 1) return f41Inputs[0];
+        if (!keyword) return f41Inputs[0];
+
+        const kwNorm = normText(keyword);
+        const kwShort = kwNorm.replace(/^cp\s+/, "").trim();
+        const matchesKw = (t) => t.includes(kwNorm) || (kwShort.length >= 3 && t.includes(kwShort));
+
+        // Cách 1: Tìm đúng phần tử tiêu đề chứa từ khóa (giống scanAllDstList), rồi lấy ô input[name^="f"] nằm ngay dưới nó theo tọa độ Y
+        const labelEls = Array.from(
+          crDst.querySelectorAll("div, span, p, td, label, h3, h4, li, a")
+        ).filter((el) => {
+          if (!isVisible(el)) return false;
+          if (el.querySelector('input[name^="f"]')) return false;
+          const t = normText(el.textContent);
+          return matchesKw(t) && t.length < 140;
+        });
+
+        // Ưu tiên phần tử chữ ngắn nhất (chính xác nhất)
+        labelEls.sort((a, b) => a.textContent.length - b.textContent.length);
+        for (const lbl of labelEls) {
+          const lblRect = lbl.getBoundingClientRect();
+          let bestInp = null;
+          let bestDy = Infinity;
+          f41Inputs.forEach((inp) => {
+            const dy = inp.getBoundingClientRect().top - lblRect.top;
+            if (dy >= -15 && dy <= 110 && dy < bestDy) {
+              bestDy = dy;
+              bestInp = inp;
+            }
+          });
+          if (bestInp) return bestInp;
+        }
+
+        // Cách 2 (dự phòng): findDstCardForInput
+        return (
+          f41Inputs.find((inp) => {
+            const card = findDstCardForInput(inp, crDst);
+            return card && matchesKw(normText(card.textContent));
+          }) || null
+        );
+      };
+
+      // 0. Kiểm tra ngay trên trang hiện tại của #Cr_Dst trước (nếu đã thấy luôn như 39 - CP ban nhạc thì không cần search!)
+      let targetInput = findMatchingF41();
+
+      // 1. Nếu chưa có trên trang hiện tại, gõ từ khóa vào ô tìm kiếm & chờ tối đa 2.5s
+      if (!targetInput && searchInput && keyword) {
+        writeApexItem("P12080110203_P_SEARCH_DST", { value: keyword });
+        searchInput.focus();
+        searchInput.value = keyword;
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInput.dispatchEvent(new Event("change", { bubbles: true }));
+        searchInput.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+        searchInput.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+
+        const searchDeadline = Date.now() + 2500;
+        await sleep(450);
+        while (Date.now() < searchDeadline) {
+          targetInput = findMatchingF41();
+          if (targetInput) break;
+          await sleep(250);
+        }
+      }
+
+      // 2. Dự phòng: xóa search -> chờ danh sách nạp lại -> quay về Trang 1 và lật từng trang tìm đúng nghiệp vụ
+      if (!targetInput && keyword) {
+        if (searchInput && searchInput.value) {
+          writeApexItem("P12080110203_P_SEARCH_DST", { value: "" });
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+          searchInput.dispatchEvent(new Event("change", { bubbles: true }));
+          searchInput.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", keyCode: 13, bubbles: true }));
+          const reloadDl = Date.now() + 2500;
+          await sleep(500);
+          while (Date.now() < reloadDl) {
+            if (crDst.querySelectorAll('input[name^="f"]').length > 0) break;
+            await sleep(250);
+          }
+        }
+        const getBtnLabel = (b) =>
+          normText(b.textContent || b.getAttribute("title") || b.getAttribute("aria-label") || "");
+        for (let back = 0; back < 15; back++) {
+          const prevBtn = Array.from(crDst.querySelectorAll("button.a-TMV-pageButton, button")).find(
+            (b) => isVisible(b) && !b.disabled && getBtnLabel(b).includes("truoc")
+          );
+          if (!prevBtn) break;
+          const beforeSig = (crDst.innerText || "").slice(0, 180);
+          prevBtn.click();
+          const dl = Date.now() + 2000;
+          while (Date.now() < dl) {
+            await sleep(200);
+            if ((crDst.innerText || "").slice(0, 180) !== beforeSig) break;
+          }
+        }
+        for (let page = 0; page < 15; page++) {
+          targetInput = findMatchingF41();
+          if (targetInput) break;
+          const nextBtn = Array.from(crDst.querySelectorAll("button.a-TMV-pageButton, button")).find(
+            (b) => isVisible(b) && !b.disabled && getBtnLabel(b).includes("sau")
+          );
+          if (!nextBtn) break;
+          const beforeSig = (crDst.innerText || "").slice(0, 180);
+          nextBtn.click();
+          const dl = Date.now() + 2000;
+          while (Date.now() < dl) {
+            await sleep(200);
+            if ((crDst.innerText || "").slice(0, 180) !== beforeSig) break;
+          }
+        }
+      }
+
+      if (!targetInput) {
+        report.notFound.push({ line: i + 1, dstSearch: keyword, description: ln.description || "", amount });
+        continue;
+      }
+
+      const beforeCount = getIgRowCount("Ig_Jli");
+
+      // 3. Nhập số tiền và nhấn Enter (cả native lẫn apex.jQuery) + chờ tối đa 2s cho dòng mới xuất hiện trên Ig_Jli
+      targetInput.scrollIntoView({ block: "nearest" });
+      targetInput.focus();
+      targetInput.value = amount;
+      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+      targetInput.dispatchEvent(new Event("change", { bubbles: true }));
+      targetInput.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+      targetInput.dispatchEvent(new KeyboardEvent("keypress", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+      targetInput.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+      try {
+        const $ = window.apex?.jQuery || window.jQuery;
+        if ($) {
+          $(targetInput).trigger("input").trigger("change");
+          $(targetInput).trigger($.Event("keydown", { which: 13, keyCode: 13 }));
+          $(targetInput).trigger($.Event("keypress", { which: 13, keyCode: 13 }));
+        }
+      } catch (_) {}
+
+      const addDeadline = Date.now() + 2000;
+      while (Date.now() < addDeadline) {
+        await sleep(300);
+        if (getIgRowCount("Ig_Jli") > beforeCount) break;
+      }
+
+      // Dự phòng: nếu Enter chưa đẩy sang Ig_Jli thì tìm nút #add_dst ngang hàng (theo tọa độ Y) với targetInput để bấm
+      if (getIgRowCount("Ig_Jli") <= beforeCount) {
+        const inpRect = targetInput.getBoundingClientRect();
+        const allAddBtns = Array.from(crDst.querySelectorAll("button#add_dst, button.btn_quick_add, button")).filter(
+          (b) => isVisible(b) && !b.classList.contains("a-TMV-pageButton")
+        );
+        let bestBtn = null;
+        let bestDy = Infinity;
+        allAddBtns.forEach((b) => {
+          const dy = Math.abs(b.getBoundingClientRect().top - inpRect.top);
+          if (dy < 45 && dy < bestDy) {
+            bestDy = dy;
+            bestBtn = b;
+          }
+        });
+        if (bestBtn) {
+          bestBtn.click();
+          const btnDeadline = Date.now() + 2000;
+          while (Date.now() < btnDeadline) {
+            await sleep(300);
+            if (getIgRowCount("Ig_Jli") > beforeCount) break;
+          }
+        }
+      }
+
+      report.added++;
+    }
+
+    // Xóa bộ lọc tìm kiếm cho sạch
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    // Chờ Ig_Jli nạp xong toàn bộ các dòng vừa thêm, rồi đồng bộ Diễn giải ở Header xuống TẤT CẢ các dòng
+    await sleep(600);
+    const headerDesc = document.getElementById("P12080110203_DESCRIPTION")?.value?.trim() || "";
+    if (headerDesc && report.added > 0) {
+      try {
+        const ctx = getIgContext("Ig_Jli");
+        if (ctx) {
+          ctx.model.forEach((r) => {
+            const meta = ctx.model.getRecordMetadata(ctx.model.getRecordId(r));
+            if (!meta?.deleted) {
+              ctx.model.setValue(r, "DESCRIPTION", headerDesc);
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    return report;
+  }
+
+  async function scanAllDstList() {
+    assertChungTuPage();
+    const crDst = document.getElementById("Cr_Dst");
+    if (!crDst) {
+      throw new Error("Không thấy bảng 'Danh sách nghiệp vụ' (#Cr_Dst). Hãy mở 1 phiếu đã lưu (Đang lập) trước.");
+    }
+
+    // Xóa ô tìm kiếm để quét đủ toàn bộ
+    const searchInput = document.getElementById("P12080110203_P_SEARCH_DST");
+    if (searchInput && searchInput.value) {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      searchInput.dispatchEvent(new Event("change", { bubbles: true }));
+      await sleep(700);
+    }
+
+    const getBtnLabel = (b) =>
+      normText(b.textContent || b.getAttribute("title") || b.getAttribute("aria-label") || "");
+
+    // Quay về trang đầu nếu nút "Trước" đang bật
+    for (let back = 0; back < 25; back++) {
+      const prevBtn = Array.from(crDst.querySelectorAll("button.a-TMV-pageButton, button")).find(
+        (b) => isVisible(b) && !b.disabled && getBtnLabel(b).includes("truoc")
+      );
+      if (!prevBtn) break;
+      const beforeSig = (crDst.innerText || "").slice(0, 180);
+      prevBtn.click();
+      const dl = Date.now() + 2000;
+      while (Date.now() < dl) {
+        await sleep(200);
+        if ((crDst.innerText || "").slice(0, 180) !== beforeSig) break;
+      }
+      await sleep(200);
+    }
+
+    const seen = new Map();
+    const collectCurrentPage = () => {
+      let added = 0;
+      const addItem = (raw) => {
+        const cleanedRaw = cleanText(raw).replace(/\s*Thêm\s*$/i, "").trim();
+        const cleanName = extractDstCleanName(cleanedRaw);
+        // Bỏ qua bộ đếm phân trang dạng "1 - 30" (phải có ít nhất 2 chữ cái)
+        if (!/[a-zA-ZÀ-ỹ]{2,}/.test(cleanName)) return;
+        const key = normText(cleanName);
+        if (key && !seen.has(key)) {
+          seen.set(key, { raw: cleanedRaw, cleanName });
+          added++;
+        }
+      };
+
+      // Cách 1: Quét trực tiếp các phần tử text dạng "39 - CP ban nhạc" trong #Cr_Dst (không phụ thuộc cấu trúc bọc input)
+      Array.from(crDst.querySelectorAll("div, span, p, td, label, h3, h4, li, a")).forEach((el) => {
+        if (!isVisible(el)) return;
+        if (el.querySelector('input[name^="f"]')) return;
+        const txt = cleanText(el.textContent);
+        if (/^\d+\s*[-–]\s*\S/.test(txt) && txt.length < 140) {
+          addItem(txt);
+        }
+      });
+
+      // Cách 2 (dự phòng): Tách theo từng dòng innerText của #Cr_Dst
+      if (added === 0) {
+        (crDst.innerText || "").split(/\r?\n/).forEach((line) => {
+          const txt = cleanText(line);
+          if (/^\d+\s*[-–]\s*\S/.test(txt) && txt.length < 140) {
+            addItem(txt);
+          }
+        });
+      }
+
+      return added;
+    };
+
+    collectCurrentPage();
+    for (let page = 0; page < 30; page++) {
+      const nextBtn = Array.from(crDst.querySelectorAll("button.a-TMV-pageButton, button")).find(
+        (b) => isVisible(b) && !b.disabled && getBtnLabel(b).includes("sau")
+      );
+      if (!nextBtn) break;
+      const beforeSig = (crDst.innerText || "").slice(0, 180);
+      nextBtn.click();
+      // Chờ tối đa 2.5s để trang sau tải xong nội dung mới
+      const pageDeadline = Date.now() + 2500;
+      while (Date.now() < pageDeadline) {
+        await sleep(250);
+        if ((crDst.innerText || "").slice(0, 180) !== beforeSig) break;
+      }
+      await sleep(250);
+      const newlyAdded = collectCurrentPage();
+      if (newlyAdded === 0) break;
+    }
+
+    return {
+      total: seen.size,
+      items: Array.from(seen.values()),
+    };
+  }
+
+  async function openAndUploadChungTuFiles(payload) {
+    const rawFiles = payload?.files || [];
+    if (!Array.isArray(rawFiles) || rawFiles.length === 0) {
+      return { uploadedCount: 0, skipped: true };
+    }
+
+    // Kiểm tra xem hộp Modal Đính kèm đã mở sẵn chưa; nếu chưa thì tự mở cột phải & bấm "File đính kèm"
+    let hasModalOpen = Array.from(document.querySelectorAll(".ui-dialog iframe")).some(isVisible);
+    if (!hasModalOpen) {
+      const rightToggle = document.getElementById("t_Button_rightControlButton");
+      if (rightToggle && !rightToggle.classList.contains("is-active")) {
+        rightToggle.click();
+        await sleep(350);
+      }
+
+      // Tìm nút/link/thẻ 'File đính kèm' ở cột phải (.t-Body-actions / #Pi_Rc / toàn trang)
+      const candidates = Array.from(
+        document.querySelectorAll(
+          ".t-Body-actions a, .t-Body-actions button, .t-Body-actions li, .t-Body-actions div, #Pi_Rc a, #Pi_Rc button, #Pi_Rc li, #Pi_Rc div, a, button"
+        )
+      ).filter((el) => {
+        if (!isVisible(el)) return false;
+        const t = normText(el.textContent);
+        return t.includes("file dinh kem") && t.length < 35;
+      });
+      candidates.sort((a, b) => a.textContent.length - b.textContent.length);
+      const attachTrigger = candidates[0];
+
+      if (!attachTrigger) {
+        throw new Error("Không tìm thấy nút 'File đính kèm' ở cột bên phải.");
+      }
+
+      const clickable = attachTrigger.closest("a, button") || attachTrigger.querySelector("a, button") || attachTrigger;
+      clickable.click();
+
+      // Chờ tối đa 5.5 giây để Modal 11009910206 tải xong VÀ dựng xong ô <input type="file">
+      const deadline = Date.now() + 5500;
+      while (Date.now() < deadline) {
+        const iframes = Array.from(document.querySelectorAll(".ui-dialog iframe")).filter(isVisible);
+        if (iframes.length > 0) {
+          try {
+            const cw = iframes[iframes.length - 1].contentWindow;
+            if (cw?.document?.querySelector('input[type="file"]')) {
+              hasModalOpen = true;
+              break;
+            }
+          } catch (_) {}
+        }
+        await sleep(250);
+      }
+      await sleep(250);
+    }
+
+    return await uploadChungTuFiles(payload);
+  }
+
+  async function fillChungTu(payload) {
+    assertChungTuPage();
+    const { data, autoLookupLov = true } = payload || {};
+    if (!data) throw new Error("Thiếu dữ liệu JSON chứng từ.");
+
+    const report = {
+      headerFilled: 0,
+      linesInserted: 0,
+      lovPicked: 0,
+      manualLovNeeded: [],
+    };
+
+    // 1. Header
+    const h = data.header || {};
+    const headerMap = {
+      P12080110203_JES_ID: h.jesId,
+      P12080110203_GL_DATE: h.glDate,
+      P12080110203_DOC_DATE: h.docDate,
+      P12080110203_DOC_NUMBER: h.docNumber,
+      P12080110203_DESCRIPTION: h.description,
+      P12080110203_CURRENCY_CODE: h.currencyCode,
+      P12080110203_EXCHANGE_RATE: h.exchangeRate,
+    };
+
+    Object.entries(headerMap).forEach(([id, val]) => {
+      if (val !== undefined && val !== null && val !== "") {
+        if (writeApexItem(id, { value: String(val) })) {
+          report.headerFilled++;
+        }
+      }
+    });
+
+    // 2. Lines -> Ig_Jli
+    const lines = Array.isArray(data.lines) ? data.lines : [];
+    if (lines.length > 0) {
+      const ctx = getIgContext("Ig_Jli");
+      if (ctx) {
+        for (let i = 0; i < lines.length; i++) {
+          const ln = lines[i];
+          const { recId, rec } = insertIgRecord(ctx);
+          if (!rec) continue;
+
+          const setVal = (col, v) => {
+            if (v !== undefined && v !== null && v !== "") {
+              try {
+                ctx.model.setValue(rec, col, v);
+              } catch (_) {}
+            }
+          };
+
+          setVal("DESCRIPTION", ln.description || h.description || "");
+          if (ln.amount !== undefined && ln.amount !== null && ln.amount !== "") {
+            setVal("AMOUNT", String(ln.amount));
+          }
+          setVal("LINE_TYPE", ln.lineType || "I");
+          report.linesInserted++;
+
+          // Tự tra các cột POPUP_KEY_LOV (TK nợ, MPT nợ, TK có, MPT có) nếu JSON có cung cấp
+          const lovFields = [
+            { col: "ACO_ID_DR", label: "TK nợ", val: ln.tkNo },
+            { col: "ADI_ID_DR", label: "MPT nợ", val: ln.mptNo },
+            { col: "ACO_ID_CR", label: "TK có", val: ln.tkCo },
+            { col: "ADI_ID_CR", label: "MPT có", val: ln.mptCo },
+          ];
+
+          for (const lf of lovFields) {
+            if (!lf.val) continue;
+            if (autoLookupLov) {
+              const res = await tryAutoPickLovCell(
+                ctx,
+                "Ig_Jli",
+                recId,
+                lf.col,
+                COL_EDITOR_IDS[lf.col],
+                String(lf.val),
+                ""
+              );
+              if (res.picked) {
+                report.lovPicked++;
+              } else {
+                report.manualLovNeeded.push({
+                  grid: `Ig_Jli dòng ${i + 1} (${lf.label})`,
+                  code: String(lf.val),
+                  name: "",
+                  reason: res.reason || "",
+                });
+              }
+            } else {
+              report.manualLovNeeded.push({
+                grid: `Ig_Jli dòng ${i + 1} (${lf.label})`,
+                code: String(lf.val),
+                name: "",
+              });
+            }
+          }
+        }
+      }
+    }
+
+    return report;
+  }
+
+  function base64ToFile(winCtor, fileObj) {
+    const binStr = atob(fileObj.base64);
+    const len = binStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binStr.charCodeAt(i);
+    }
+    const FileCtor = winCtor.File || window.File;
+    return new FileCtor([bytes], fileObj.name, {
+      type: fileObj.type || "application/octet-stream",
+      lastModified: Date.now(),
+    });
+  }
+
+  async function uploadChungTuFiles(payload) {
+    const rawFiles = payload?.files || [];
+    if (!Array.isArray(rawFiles) || rawFiles.length === 0) {
+      throw new Error("Chưa chọn file ảnh/PDF nào ở Side Panel.");
+    }
+
+    // Tìm iframe Modal Đính kèm (ưu tiên Page 11009910206 hoặc bất kỳ modal đang mở có <input type="file">)
+    const modalIframes = Array.from(document.querySelectorAll(".ui-dialog iframe")).filter(isVisible);
+    let targetWin = null;
+    let targetFileInput = null;
+
+    for (let i = modalIframes.length - 1; i >= 0; i--) {
+      try {
+        const cw = modalIframes[i].contentWindow;
+        const doc = cw?.document;
+        if (!doc) continue;
+        const pageId = doc.getElementById("pFlowStepId")?.value;
+        const inputs = Array.from(doc.querySelectorAll('input[type="file"]'));
+        if (inputs.length > 0) {
+          targetWin = cw;
+          targetFileInput = inputs.find(isVisible) || inputs[0];
+          break;
+        }
+        if (pageId === "11009910206") {
+          targetWin = cw;
+        }
+      } catch (_) {}
+    }
+
+    if (!targetWin) {
+      throw new Error(
+        "Chưa thấy cửa sổ 'Danh sách tập tin đính kèm' đang mở! Hãy mở hộp Đính kèm trên phiếu (trạng thái Đang lập) rồi bấm lại."
+      );
+    }
+
+    // Nếu modal 11009910206 đang mở nhưng chưa hiện <input type="file">, thử kiểm tra nút "Tải lên / Thêm tệp"
+    if (!targetFileInput) {
+      const doc = targetWin.document;
+      const uploadTrigger = Array.from(doc.querySelectorAll("button, a.t-Button, label")).find((el) => {
+        if (!isVisible(el)) return false;
+        const t = normText(el.textContent);
+        return (
+          t.includes("tai len") ||
+          t.includes("them tep") ||
+          t.includes("chon tep") ||
+          t.includes("upload") ||
+          t.includes("dinh kem") ||
+          t === "them"
+        );
+      });
+
+      if (uploadTrigger) {
+        uploadTrigger.click();
+        await sleep(600);
+        // Kiểm tra lại cả modal hiện tại lẫn modal mới mở (nếu nút mở thêm popup con)
+        const allIframes = Array.from(document.querySelectorAll(".ui-dialog iframe")).filter(isVisible);
+        for (let i = allIframes.length - 1; i >= 0; i--) {
+          try {
+            const cw = allIframes[i].contentWindow;
+            const inputs = Array.from(cw.document.querySelectorAll('input[type="file"]'));
+            if (inputs.length > 0) {
+              targetWin = cw;
+              targetFileInput = inputs.find(isVisible) || inputs[0];
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+    }
+
+    if (!targetFileInput) {
+      throw new Error(
+        "Không tìm thấy ô chọn tệp (<input type='file'>) trong hộp Đính kèm. Kiểm tra xem phiếu có đang ở trạng thái 'Đang lập' (được phép tải tệp) không."
+      );
+    }
+
+    const DataTransferCtor = targetWin.DataTransfer || window.DataTransfer;
+    const dt = new DataTransferCtor();
+    const filesToAssign = targetFileInput.multiple ? rawFiles : [rawFiles[0]];
+    filesToAssign.forEach((f) => dt.items.add(base64ToFile(targetWin, f)));
+
+    targetFileInput.files = dt.files;
+    targetFileInput.dispatchEvent(new targetWin.Event("input", { bubbles: true }));
+    targetFileInput.dispatchEvent(new targetWin.Event("change", { bubbles: true }));
+
+    await sleep(450);
+
+    // Nếu có nút xác nhận Tải lên / Lưu trong modal upload thì kiểm tra để thông báo
+    const confirmBtn = Array.from(targetWin.document.querySelectorAll("button, a.t-Button")).find((b) => {
+      if (!isVisible(b) || b.disabled) return false;
+      const t = normText(b.textContent);
+      return t === "tai len" || t === "upload" || t === "luu" || t === "xac nhan";
+    });
+
+    return {
+      uploadedCount: filesToAssign.length,
+      totalSelected: rawFiles.length,
+      multipleSupported: Boolean(targetFileInput.multiple),
+      hasConfirmButton: Boolean(confirmBtn),
+      confirmButtonText: confirmBtn ? cleanText(confirmBtn.textContent) : null,
+    };
+  }
+
+  // ===================== CHỨNG TỪ PHẢI TRẢ (PAGE 12010110202 - THUẬN NHĨ) =====================
+
+  function assertPayablePage() {
+    const pageId = document.getElementById("pFlowStepId")?.value;
+    if (pageId !== "12010110202") {
+      throw new Error(
+        `Trang hiện tại là Page ${pageId || "?"}. Hãy mở trang "Nhập chứng từ phải trả" (Page 12010110202).`
+      );
+    }
+  }
+
+  function openChungTuTra() {
+    const pageId = document.getElementById("pFlowStepId")?.value;
+    if (pageId === "12010110202") {
+      const existingJheId = document.getElementById("P12010110202_JHE_ID")?.value?.trim();
+      if (!existingJheId) return { alreadyReady: true };
+      const addBtn = document.getElementById("Btn_Add");
+      if (addBtn && isVisible(addBtn)) {
+        addBtn.click();
+        return { clickedNew: true };
+      }
+    }
+    const session = getSessionIdFromUrl();
+    if (!session) throw new Error("Không lấy được mã session.");
+    window.location.href = `https://tnc.erp100.vn/ords/r/tnc/k%E1%BA%BF-to%C3%A1n-thanh-to%C3%A1n/h%C3%B3a-%C4%91%C6%A1n-ph%E1%BA%A3i-tr%E1%BA%A3?session=${session}`;
+    return { navigating: true };
+  }
+
+  async function tryPickVendorLov(vendorCode, vendorName) {
+    const btn = document.getElementById("BTN_LOV_VEN");
+    if (!btn) return { picked: false, reason: "Không thấy nút BTN_LOV_VEN" };
+
+    btn.click();
+
+    // Chờ tối đa 4s để modal iframe hoặc Popup LOV mở ra
+    let modalDoc = null;
+    const openDl = Date.now() + 4000;
+    while (Date.now() < openDl) {
+      const iframes = Array.from(document.querySelectorAll(".ui-dialog iframe")).filter(isVisible);
+      if (iframes.length > 0) {
+        try {
+          const d = iframes[iframes.length - 1].contentWindow?.document;
+          if (d && d.readyState === "complete" && d.querySelector("input[type='text'], input[type='search']")) {
+            modalDoc = d;
+            break;
+          }
+        } catch (_) {}
+      }
+      const inlinePop = Array.from(document.querySelectorAll(".a-PopupLOV-dialog, .gs-plov-pop.is-open")).find(isVisible);
+      if (inlinePop) {
+        modalDoc = inlinePop;
+        break;
+      }
+      await sleep(250);
+    }
+
+    if (!modalDoc) return { picked: false, reason: "Không mở được hộp chọn Đối tượng" };
+
+    const queries = [];
+    if (vendorCode && String(vendorCode).trim()) queries.push(String(vendorCode).trim());
+    if (vendorName && String(vendorName).trim()) {
+      const vn = String(vendorName).trim();
+      queries.push(vn);
+      const noAccent = normText(vn);
+      if (noAccent && noAccent !== vn.toLowerCase()) queries.push(noAccent);
+    }
+    for (const q of queries) {
+      const searchBox = Array.from(
+        modalDoc.querySelectorAll(".a-IRR-search-field, .a-GV-search, .a-PopupLOV-search, .gs-plov-q, input[type='search'], input[type='text']")
+      ).find(isVisible);
+
+      if (searchBox) {
+        searchBox.focus();
+        searchBox.value = q;
+        searchBox.dispatchEvent(new Event("input", { bubbles: true }));
+        searchBox.dispatchEvent(new Event("change", { bubbles: true }));
+        searchBox.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+        searchBox.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", keyCode: 13, which: 13, bubbles: true }));
+
+        const searchBtn = Array.from(modalDoc.querySelectorAll("button")).find((b) => {
+          if (!isVisible(b)) return false;
+          const t = normText(b.textContent);
+          return t === "tim" || t === "tim kiem" || t === "go" || b.classList.contains("a-IRR-button--search");
+        });
+        if (searchBtn) searchBtn.click();
+      }
+
+      const qNorm = normText(q);
+      const hitDl = Date.now() + 3000;
+      await sleep(550);
+      while (Date.now() < hitDl) {
+        const rows = Array.from(
+          modalDoc.querySelectorAll("tbody tr, .a-IconList-item, [role='option']")
+        ).filter((r) => isVisible(r) && !r.querySelector("th"));
+
+        const hit = rows.find((r) => normText(r.textContent).includes(qNorm));
+        if (hit) {
+          const targetEl = hit.querySelector("a, button") || hit.querySelector("td") || hit;
+          const modalWin = modalDoc.defaultView || window;
+          const Evt = modalWin.MouseEvent || MouseEvent;
+          const r = targetEl.getBoundingClientRect();
+          const opts = { bubbles: true, cancelable: true, clientX: r.left + 10, clientY: r.top + 10 };
+
+          // Thử click đơn trước (nếu là link), sau đó bắn đủ chuỗi nhấp đúp (Modal IG P11009910201 chọn bằng dblclick!)
+          targetEl.dispatchEvent(new Evt("mousedown", opts));
+          targetEl.dispatchEvent(new Evt("mouseup", opts));
+          targetEl.click();
+          await sleep(150);
+          if (!document.getElementById("P12010110202_V_VEN_NAME")?.value?.trim()) {
+            targetEl.dispatchEvent(new Evt("mousedown", opts));
+            targetEl.dispatchEvent(new Evt("mouseup", opts));
+            targetEl.dispatchEvent(new Evt("click", opts));
+            targetEl.dispatchEvent(new Evt("dblclick", opts));
+            hit.dispatchEvent(new Evt("dblclick", opts));
+            await sleep(550);
+          }
+
+          const vName = document.getElementById("P12010110202_V_VEN_NAME")?.value?.trim();
+          if (vName) return { picked: true, vendorName: vName };
+        }
+        await sleep(250);
+      }
+    }
+
+    return { picked: false, reason: `Chưa tự chọn được đối tượng "${vendorName || vendorCode}"` };
+  }
+
+  async function fillPayableHeader(payload) {
+    assertPayablePage();
+    const h = payload?.header || {};
+
+    const headerMap = {
+      P12010110202_JES_ID: h.jesId || "8959",
+      P12010110202_PTE_ID: h.pteId || "1009",
+      P12010110202_DOC_DATE: h.docDate,
+      P12010110202_GL_DATE: h.glDate,
+      P12010110202_INVOICE_NUMBER: h.invoiceNumber,
+      P12010110202_SERIAL: h.serial,
+      P12010110202_DESCRIPTION: h.description,
+      P12010110202_CURRENCY_CODE: h.currencyCode || "VND",
+    };
+
+    let headerFilled = 0;
+    Object.entries(headerMap).forEach(([id, val]) => {
+      if (val !== undefined && val !== null && val !== "") {
+        if (writeApexItem(id, { value: String(val) })) headerFilled++;
+      }
+    });
+
+    let vendorPicked = Boolean(document.getElementById("P12010110202_V_VEN_NAME")?.value?.trim());
+    let vendorReason = "";
+    if (!vendorPicked && (h.vendorCode || h.vendorName)) {
+      const vRes = await tryPickVendorLov(h.vendorCode || "", h.vendorName || "");
+      vendorPicked = vRes.picked;
+      vendorReason = vRes.reason || "";
+    }
+
+    return { headerFilled, vendorPicked, vendorReason };
+  }
+
+  async function fillPayableLines(payload) {
+    assertPayablePage();
+    const lines = Array.isArray(payload?.lines) ? payload.lines : [];
+    if (lines.length === 0) return { inserted: 0, lovPicked: 0, manualLovNeeded: [] };
+
+    const ctx = getIgContext("Ig_Jli");
+    if (!ctx) throw new Error("Không tìm thấy bảng 'Chi tiết hóa đơn' (#Ig_Jli).");
+
+    const headerDesc = document.getElementById("P12010110202_DESCRIPTION")?.value?.trim() || "";
+
+    // Nếu bảng đang có sẵn 1 dòng trống mới tinh thì dùng luôn dòng đó cho line đầu tiên
+    let reusableFirstRec = null;
+    if (ctx.model.getTotalRecords() === 1) {
+      ctx.model.forEach((r) => {
+        const amt = ctx.model.getValue(r, "AMOUNT");
+        const desc = ctx.model.getValue(r, "DESCRIPTION");
+        if (!amt && !desc) reusableFirstRec = r;
+      });
+    }
+
+    const report = { inserted: 0, lovPicked: 0, manualLovNeeded: [] };
+
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      let rec = null;
+      let recId = null;
+
+      if (i === 0 && reusableFirstRec) {
+        rec = reusableFirstRec;
+        recId = ctx.model.getRecordId(rec);
+      } else {
+        const ins = insertIgRecord(ctx);
+        rec = ins.rec;
+        recId = ins.recId;
+      }
+      if (!rec) continue;
+
+      const setVal = (col, v) => {
+        if (v !== undefined && v !== null && v !== "") {
+          try {
+            ctx.model.setValue(rec, col, v);
+          } catch (_) {}
+        }
+      };
+
+      const qty = ln.quantity ?? 1;
+      const amt = ln.amount !== undefined && ln.amount !== null ? String(ln.amount) : "";
+      setVal("DESCRIPTION", ln.description || headerDesc);
+      setVal("QUANTITY", String(qty));
+      if (amt) {
+        setVal("UNIT_PRICE", amt);
+        setVal("AMOUNT", amt);
+      }
+
+      report.inserted++;
+
+      // Dùng RESOLVE_MANY tích hợp sẵn của gsPopupLov cho TK Nợ (ACO_ID_DR) & Mã PT Nợ (ADI_ID_DR)
+      if (ln.tkNo) {
+        const tkRes = await resolveGsPopupLovCell(ctx, recId, rec, "ACO_ID_DR", String(ln.tkNo), "");
+        if (tkRes.picked) {
+          report.lovPicked++;
+        } else {
+          report.manualLovNeeded.push({
+            grid: `Dòng ${i + 1} (TK Nợ)`,
+            code: String(ln.tkNo),
+            name: ln.branchLabel || "",
+            reason: tkRes.reason || "",
+          });
+        }
+      }
+
+      const mptCode = ln.mptNo || "00000.1110";
+      const mptRes = await resolveGsPopupLovCell(ctx, recId, rec, "ADI_ID_DR", String(mptCode), "");
+      if (mptRes.picked) {
+        report.lovPicked++;
+      } else {
+        report.manualLovNeeded.push({
+          grid: `Dòng ${i + 1} (Mã PT Nợ)`,
+          code: String(mptCode),
+          name: "Chung.Công Ty Thuận Nhĩ",
+          reason: mptRes.reason || "",
+        });
+      }
+    }
+
+    if (payload?.autoSave && report.manualLovNeeded.length === 0) {
+      await sleep(300);
+      const saveBtn =
+        document.getElementById("Btn_Save") ||
+        Array.from(document.querySelectorAll("button")).find(
+          (b) => isVisible(b) && cleanText(b.textContent) === "Lưu"
+        );
+      if (saveBtn) saveBtn.click();
+    }
+
+    return report;
+  }
+
   // ===================== INSPECTOR =====================
 
   function inspectFrame(win, isModal = false, modalTitle = "") {
@@ -1319,17 +2320,31 @@
         activeModalPageId = lastModal.contentWindow?.document?.getElementById("pFlowStepId")?.value || null;
       } catch (_) {}
     }
+    const headerBrand =
+      cleanText(document.querySelector(".t-Header-logo-link, .t-Header-branding")?.textContent || "") ||
+      cleanText(document.title);
+
     return {
       connected: true,
       title: cleanText(doc.title),
+      url: window.location.href,
       appId: doc.getElementById("pFlowId")?.value || null,
       pageId: doc.getElementById("pFlowStepId")?.value || null,
       apexVersion: window.apex?.version || null,
       openModalsCount: modalIframes.length,
       activeModalPageId,
+      currentBranchText: headerBrand,
       currentPromId: doc.getElementById("P15020310201_PROM_ID")?.value || null,
       currentPromNumber: doc.getElementById("P15020310201_PROM_NUMBER")?.value || null,
       currentPdeId: doc.getElementById("P15020310201_V_PDE_ID")?.value || null,
+      currentJheId:
+        doc.getElementById("P12080110203_JHE_ID")?.value ||
+        doc.getElementById("P12010110202_JHE_ID")?.value ||
+        null,
+      currentDocNumber:
+        doc.getElementById("P12080110203_DOC_NUMBER")?.value ||
+        doc.getElementById("P12010110202_DOC_NUMBER")?.value ||
+        null,
     };
   }
 
@@ -1429,6 +2444,42 @@
           break;
         case "SELECT_FIRST_PDE":
           responsePayload = await selectFirstPdeRow();
+          break;
+        case "FILL_CHUNG_TU":
+          responsePayload = await fillChungTu(msg.payload);
+          break;
+        case "UPLOAD_CHUNG_TU_FILES":
+          responsePayload = await uploadChungTuFiles(msg.payload);
+          break;
+        case "NAVIGATE_TO_ROLE_PICKER":
+          responsePayload = navigateToRolePicker();
+          break;
+        case "SELECT_ROLE_GROUP":
+          responsePayload = selectRoleGroup(msg.payload);
+          break;
+        case "OPEN_LAP_PHIEU_HACH_TOAN":
+          responsePayload = openLapPhieuHachToan();
+          break;
+        case "FILL_CHUNG_TU_HEADER_SAVE":
+          responsePayload = fillChungTuHeaderAndSave(msg.payload);
+          break;
+        case "ADD_CHUNG_TU_DST_LINES":
+          responsePayload = await addChungTuDstLines(msg.payload);
+          break;
+        case "OPEN_AND_UPLOAD_CHUNG_TU_FILES":
+          responsePayload = await openAndUploadChungTuFiles(msg.payload);
+          break;
+        case "SCAN_ALL_DST_LIST":
+          responsePayload = await scanAllDstList();
+          break;
+        case "OPEN_CHUNG_TU_TRA":
+          responsePayload = openChungTuTra();
+          break;
+        case "FILL_PAYABLE_HEADER":
+          responsePayload = await fillPayableHeader(msg.payload);
+          break;
+        case "FILL_PAYABLE_LINES":
+          responsePayload = await fillPayableLines(msg.payload);
           break;
         default:
           responsePayload = { error: `Unknown action: ${msg.action}` };

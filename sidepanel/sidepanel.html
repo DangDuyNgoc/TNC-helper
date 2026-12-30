@@ -22,6 +22,7 @@
 
   <nav class="tabs">
     <button class="tab active" data-tab="khuyen-mai">Khuyến mãi</button>
+    <button class="tab" data-tab="chung-tu">Chứng từ</button>
     <button class="tab" data-tab="inspector">Soi trang</button>
     <button class="tab" data-tab="roadmap">Khác</button>
   </nav>
@@ -173,7 +174,73 @@
       </div>
     </section>
 
-    <!-- TAB 2: INSPECTOR -->
+    <!-- TAB 2: CHỨNG TỪ (PAGE 12080110203 + CR_DST + AUTO BRANCH + MODAL 11009910206) -->
+    <section class="tab-panel" id="panel-chung-tu">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>📎 1. Chọn ảnh / PDF chứng từ</h2>
+          <button class="btn btn-outline btn-xs" id="btnClearCtFiles">Xóa file</button>
+        </div>
+        <div class="dropzone" id="ctDropzone">
+          <div class="dropzone-text">📁 Kéo thả ảnh / PDF vào đây hoặc bấm để chọn</div>
+          <input type="file" id="ctFileInput" accept="image/*,.pdf" multiple class="hidden" />
+        </div>
+        <div class="file-list" id="ctFileList"></div>
+      </div>
+
+      <div class="card card-highlight">
+        <div class="card-title-row">
+          <h2>🧾 2. Dán JSON từ Gemini / Claude</h2>
+          <button class="btn btn-outline btn-xs" id="btnClearCt">Xóa</button>
+        </div>
+        <p class="muted">
+          Hỗ trợ cả <strong>Phiếu hạch toán 3 nhà hàng</strong> (<code>PROMPT-TAO-CHUNG-TU.txt</code>) lẫn <strong>Chứng từ phải trả Thuận Nhĩ</strong> (<code>PROMPT-CHUNG-TU-TRA.txt</code>). Dán JSON vào đây Extension tự nhận diện!
+        </p>
+
+        <textarea
+          id="ctJsonInput"
+          class="json-textarea"
+          rows="4"
+          placeholder='Dán đoạn ```json ... ``` vào đây...'
+        ></textarea>
+
+        <button class="btn btn-secondary btn-full" id="btnParseCtJson" style="margin-top: 6px;">
+          ✨ Đọc & Kiểm tra JSON
+        </button>
+
+        <div class="captured-box hidden" id="ctPreviewBox" style="margin-top: 10px;">
+          <div class="captured-header">
+            <strong id="ctPreviewTitle">Danh sách phiếu cần tạo</strong>
+            <span class="mini-badges" id="ctPreviewBadges"></span>
+          </div>
+
+          <div class="preview-details" id="ctPreviewDetails"></div>
+
+          <button class="btn btn-primary btn-full" id="btnCtAutoAll">
+            🚀 Tự động chạy toàn bộ (Đổi chi nhánh + Lưu + Nghiệp vụ + Up ảnh)
+          </button>
+        </div>
+
+        <p class="hint" id="ctMessage"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h2>⚡ Thao tác nhanh riêng lẻ</h2>
+        </div>
+        <div class="action-stack">
+          <button class="btn btn-outline btn-sm btn-full" id="btnUploadCtFiles" disabled>
+            📎 Tự mở "File đính kèm" & Up ảnh ngay
+          </button>
+          <button class="btn btn-outline btn-sm btn-full" id="btnScanDstCsv">
+            📋 Tải toàn bộ Danh sách nghiệp vụ (.csv) cho AI
+          </button>
+        </div>
+        <p class="hint" id="ctUploadMessage"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: INSPECTOR -->
     <section class="tab-panel" id="panel-inspector">
       <div class="card">
         <h2>Quét cấu trúc trang Oracle APEX</h2>
@@ -218,8 +285,8 @@
         <h2>Lộ trình 5 nghiệp vụ</h2>
         <ul class="roadmap-list">
           <li><span class="pill pill-done">Sẵn sàng</span> Tạo Khuyến mãi (AI JSON + Clone + Mẫu)</li>
+          <li><span class="pill pill-done">Sẵn sàng</span> Tạo Chứng từ + Up ảnh (Page 12080110203)</li>
           <li><span class="pill">Kế tiếp</span> Tạo Vật tư hàng hóa</li>
-          <li><span class="pill">Kế tiếp</span> Tạo Chứng từ (kèm up file)</li>
           <li><span class="pill">Kế tiếp</span> Tạo Bảng giá (up Excel)</li>
           <li><span class="pill">Kế tiếp</span> Điều chỉnh giá bán</li>
         </ul>
